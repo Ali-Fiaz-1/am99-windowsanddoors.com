@@ -1,0 +1,23 @@
+# Packaged deploy builds and archives (rebuild with the recipe in HANDOFF.md)
+*.zip
+*.rar
+
+# Temporary working files
+/_stage*/
+/_incoming*/
+/_sheet*.jpg
+/_crawl*.txt
+/_btn3d.css
+/_input.css.bak
+/_input.new
+
+# Dependencies, secrets and runtime data
+node_modules/
+config.local.php
+.env
+.env.*
+*.log
+google-reviews.json
+.claude/settings.local.json
+website/storage/*
+!website/storage/.htaccess

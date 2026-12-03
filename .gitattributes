@@ -1,0 +1,2 @@
+# Keep files byte-for-byte: the live site is compared against these, and setup-db.sh must stay LF.
+* -text

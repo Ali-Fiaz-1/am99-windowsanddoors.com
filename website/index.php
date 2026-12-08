@@ -18,4 +18,12 @@ require __DIR__ . '/includes/content.php';
 
 $ROUTE = route_resolve();
 http_response_code($ROUTE['status']);
+
+// Plain page views are identical for every visitor, so the CDN may keep them for a few minutes
+// (browsers always revalidate). Anything with a query string (?sent=1, ?service=…) is never shared.
+header(
+    $ROUTE['status'] === 200 && ($_SERVER['QUERY_STRING'] ?? '') === ''
+        ? 'Cache-Control: public, max-age=0, s-maxage=300, stale-while-revalidate=600'
+        : 'Cache-Control: private, no-cache'
+);
 require __DIR__ . '/pages/' . $ROUTE['page'] . '.php';

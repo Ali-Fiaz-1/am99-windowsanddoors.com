@@ -7,14 +7,8 @@
 
 declare(strict_types=1);
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'httponly' => true,
-        'samesite' => 'Lax',
-        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-    ]);
-    session_start();
-}
+// No PHP session on purpose: a session cookie makes every page "no-store" and uncacheable.
+// The contact form uses a stateless signed token instead (see csrf_token() / csrf_valid()).
 
 $CONFIG = [
     // '' when the site sits at the domain root; '/subfolder' otherwise.

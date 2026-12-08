@@ -8,12 +8,13 @@ $slides = [
 ?>
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-900 text-white" id="hero" data-hero>
   <!-- Slides -->
+  <!-- Slide 1 is the LCP image. Slides 2–3 are fetched by main.js right after page load (data-src / data-srcset). -->
   <div class="absolute inset-0 -z-20" data-hero-media>
     <?php foreach ($slides as $i => [$img, $alt, $cap, $meta]): ?>
       <div class="hero-slide <?= $i === 0 ? 'is-active' : '' ?>" data-slide data-caption="<?= e($cap) ?>" data-meta="<?= e($meta) ?>">
         <picture>
-          <source media="(max-width: 767px)" srcset="<?= e(asset('img/' . $img . '-m.webp')) ?>">
-          <img src="<?= e(asset('img/' . $img . '.webp')) ?>" alt="<?= e($alt) ?>" width="1280" height="720"
+          <source media="(max-width: 767px)" <?= $i === 0 ? 'srcset' : 'data-srcset' ?>="<?= e(asset('img/' . $img . '-m.webp')) ?>">
+          <img <?= $i === 0 ? 'src' : 'data-src' ?>="<?= e(asset('img/' . $img . '.webp')) ?>" <?= $i === 0 ? '' : 'src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" ' ?>alt="<?= e($alt) ?>" width="1280" height="720"
                loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" <?= $i === 0 ? 'fetchpriority="high"' : '' ?> decoding="async" class="img-grade">
         </picture>
       </div>
@@ -77,7 +78,7 @@ $slides = [
           <div class="mt-4 grid grid-cols-3 gap-2">
             <?php foreach ($slides as $i => $s): ?>
               <button type="button" class="group relative overflow-hidden rounded-lg text-left" data-hero-dot="<?= $i ?>" aria-label="Show <?= e($s[2]) ?>">
-                <img src="<?= e(asset('img/' . $s[0] . '-sm.webp')) ?>" alt="" width="720" height="405" loading="lazy" decoding="async"
+                <img src="<?= e(asset('img/' . $s[0] . '-thumb.webp')) ?>" alt="" width="320" height="180" loading="lazy" decoding="async"
                      class="aspect-[4/3] w-full object-cover opacity-50 transition-all duration-500 group-hover:opacity-90 group-[.is-current]:opacity-100">
                 <span class="absolute inset-x-0 bottom-0 h-[3px] bg-white/20"><i class="block h-full origin-left scale-x-0 bg-gold"></i></span>
               </button>
@@ -92,7 +93,7 @@ $slides = [
       <?php $n = 0; foreach ($SERVICES as $svc): $n++; ?>
         <a href="<?= e(url($svc['url'])) ?>" class="hero-tile group w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
           <span class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
-            <img src="<?= e(asset('img/' . $svc['image'] . '-sm.webp')) ?>" alt="" width="720" height="540" loading="eager" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="<?= e(asset('img/' . $svc['image'] . '-thumb.webp')) ?>" alt="" width="240" height="180" loading="eager" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
           </span>
           <span class="min-w-0 flex-1">
             <span class="block font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/50">0<?= $n ?> · <?= count($svc['items']) ?> services</span>

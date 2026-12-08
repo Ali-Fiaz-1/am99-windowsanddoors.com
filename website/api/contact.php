@@ -32,8 +32,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 // CSRF
-$token = (string) ($_POST['csrf'] ?? '');
-if (empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $token)) {
+if (!csrf_valid((string) ($_POST['csrf'] ?? ''))) {
     respond(false, 'Your session has expired. Please refresh the page and try again.', 419);
 }
 
@@ -42,8 +41,9 @@ if (!empty($_POST['website'])) {
     respond(true, 'Thank you — your request has been received.');
 }
 
-// Simple per-session rate limit: 1 submission per 30 seconds.
-if (!empty($_SESSION['last_enquiry']) && time() - (int) $_SESSION['last_enquiry'] < 30) {
+// Simple per-visitor rate limit (by IP): 1 submission per 30 seconds.
+$rateFile = ROOT_PATH . '/storage/rate-' . sha1((string) ($_SERVER['REMOTE_ADDR'] ?? '')) . '.stamp';
+if (is_file($rateFile) && time() - (int) @filemtime($rateFile) < 30) {
     respond(false, 'Please wait a moment before sending another request.', 429);
 }
 
@@ -114,5 +114,8 @@ if (!$stored) {
     respond(false, 'Sorry, we could not save your request. Please call us on ' . $SITE['phone'] . '.', 500);
 }
 
-$_SESSION['last_enquiry'] = time();
+@touch($rateFile);
+foreach (glob(ROOT_PATH . '/storage/rate-*.stamp') ?: [] as $old) {   // tidy up stale stamps
+    if (time() - (int) @filemtime($old) > 3600) @unlink($old);
+}
 respond(true, 'Thank you — your request has been received. Our team will call you back shortly.');

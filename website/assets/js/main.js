@@ -159,6 +159,16 @@
     let paused = false;
 
     const subEl = $('[data-hero-sub]', hero);
+
+    // Slides 2–3 ship without a real src (keeps the first paint light); fetch them right after load.
+    const loadSlide = (s) => {
+      $$('source[data-srcset]', s).forEach((el) => { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); });
+      $$('img[data-src]', s).forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    };
+    const loadRest = () => slides.forEach(loadSlide);
+    if (document.readyState === 'complete') setTimeout(loadRest, 300);
+    else window.addEventListener('load', () => setTimeout(loadRest, 300), { once: true });
+
     const setDots = (i) => dots.forEach((d, n) => {
       const bar = d.querySelector('i');
       d.classList.toggle('is-current', n === i);
@@ -180,7 +190,8 @@
       const prev = slides[current];
       const incoming = slides[next];
       current = next;
-      // swap the lazy hero image to eager when needed
+      // make sure the incoming slide's image is requested (normally already fetched after load)
+      loadSlide(incoming);
       $$('img', incoming).forEach((im) => { im.loading = 'eager'; });
       if (animate) {
         gsap.set(incoming, { zIndex: 2 });
@@ -223,14 +234,9 @@
     const top = hero || $('[data-page-hero]');
     if (!top || !animate) return;
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: seen ? 0.25 : 0 });
-    const mark = $('[data-hero-mark]', top);
     tl.fromTo('[data-hero-media]', { scale: 1.08 }, { scale: 1, duration: 2.2 }, 0)
       .to('[data-hero-title] .split-line > span', { y: 0, stagger: 0.06, duration: 1.4 }, 0.35)
       .fromTo('[data-hero-fade]', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 1.2 }, 0.75);
-    if (mark) {
-      tl.fromTo(mark, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2 }, 0.1);
-      gsap.to(mark, { yPercent: -35, ease: 'none', scrollTrigger: { trigger: top, start: 'top top', end: 'bottom top', scrub: true } });
-    }
 
     // Scroll-out parallax
     gsap.to('[data-hero-media]', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: top, start: 'top top', end: 'bottom top', scrub: true } });
@@ -446,10 +452,6 @@
       });
     });
 
-    // Footer wordmark rise
-    const fm = $('[data-foot-mark]');
-    if (fm) gsap.fromTo(fm, { yPercent: 60 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: fm, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
     // Refresh once fonts & late images settle
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -463,7 +465,10 @@
     const xTo = gsap.quickTo(preview, 'x', { duration: 0.5, ease: 'power3' });
     const yTo = gsap.quickTo(preview, 'y', { duration: 0.5, ease: 'power3' });
     const imgs = $$('[data-preview]', preview);
-    imgs.forEach((im) => { im.loading = 'eager'; });
+    // Warm the hover photos once the page has finished loading, so the first hover is instant but nothing competes with first paint.
+    const warmPreviews = () => setTimeout(() => imgs.forEach((im) => { im.loading = 'eager'; }), 1200);
+    if (document.readyState === 'complete') warmPreviews();
+    else window.addEventListener('load', warmPreviews, { once: true });
     const list = $('[data-proj-list]');
     gsap.set(preview, { scale: 0.9, opacity: 0, rotate: 0 });
 

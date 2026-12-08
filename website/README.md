@@ -4,17 +4,17 @@ PHP 8 + Tailwind CSS (compiled) + GSAP/ScrollTrigger + Lenis smooth scroll. MySQ
 
 ## Structure
 ```
-index.php                 Homepage (assembles sections/home/*)
+index.php                 Front controller: routes the URL to pages/*.php
 includes/config.php       Settings (override in includes/config.local.php)
 includes/data.php         All copy: services/menu, FAQs, stats, projects, reviews, posts
 includes/header.php       <head>, top bar, desktop mega menu, mobile menu
-includes/footer.php       CTA, columns, "Part of AM99 Group…" line, scripts
+includes/footer.php       CTA, columns, scripts
 sections/home/*.php       One file per homepage section
-api/contact.php           Quote form handler (CSRF, honeypot, validation → MySQL)
+api/contact.php           Quote form handler (signed token, honeypot, IP rate limit, validation → MySQL)
 database/schema.sql       `enquiries` table
 assets/css/app.css        Built Tailwind output (commit this)
 assets/js/main.js         All motion and interactions
-assets/img, assets/video  Optimised WebP images (+ "-sm" 720w versions), logo, favicons
+assets/img, assets/video  Optimised WebP images (+ "-sm" 720w and "-thumb" tiny versions), logo, favicons
 src/input.css             Tailwind source and design tokens
 ```
 
@@ -40,7 +40,7 @@ php -S 127.0.0.1:8099 -t . index.php   # router arg needed for clean URLs
 ```
 
 ## Deploy (Hostinger)
-1. Run `npm run build`, then upload everything **except** `node_modules/` and `src/` to `public_html/`.
+1. Run `npm run build`, then upload everything **except** `node_modules/` and `src/` (and any local `storage/.form-secret`, `storage/rate-*.stamp`, `storage/enquiries.log`) to `public_html/`.
 2. In hPanel, create a MySQL database and user, then import `database/schema.sql` in phpMyAdmin (remove the first two lines if the DB already exists).
 3. Copy `includes/config.local.example.php` to `includes/config.local.php` and fill in the DB credentials and `notify_email`.
 4. If the DB is unreachable, enquiries go to `storage/enquiries.log` (blocked from the web by `.htaccess`).

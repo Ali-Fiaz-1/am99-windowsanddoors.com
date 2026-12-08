@@ -6,7 +6,23 @@
 
 ---
 
-## 0. LATEST UPDATE (2026-11-27 → 2026-11-30) — read this first
+## 0a. Speed & cleanup pass (2026-12-06) — newest, read before §0
+
+Goal: faster loading and a leaner project **with no visual or animation change** (client-approved design). Verified by diffing the rendered HTML of all 30 pages before/after: only the home hero markup changed, as listed below.
+
+**What changed in `website/`**
+- **No PHP session any more.** `session_start()` made every page send `Set-Cookie` + `Cache-Control: no-store` (live headers showed `x-hcdn-cache-status: DYNAMIC`, ~0.5 s TTFB), so neither the Hostinger CDN nor browsers could cache pages.
+  The contact form now uses a stateless signed token (`csrf_token()` / `csrf_valid()` in `includes/functions.php`, secret auto-created in `storage/.form-secret` or `'secret'` in `config.local.php`) and a per-IP 30 s rate limit (`storage/rate-*.stamp`). `index.php` sends `Cache-Control: public, s-maxage=300` for plain page views and `private, no-cache` when there is a query string.
+- `img()` reads image sizes from `content/media.json` (no file read per image); `asset()` memoises its `filemtime`.
+- Home hero: the tiny 56 px service tiles and 79 px slide thumbnails now use new `*-thumb.webp` files (~9 KB instead of 45–108 KB). Slides 2–3 (`data-src`/`data-srcset` in `sections/home/hero.php`) and the project hover photos are fetched just after the page `load` event (`assets/js/main.js`) instead of competing with first paint. First-screen image weight on the home page: ~810 KB → ~370 KB.
+- `.htaccess`: caching/compression also for `text/javascript`, SVG, ICO, WOFF2.
+- Removed dead code: unused hero/footer "wordmark" + `hero-progress` CSS, `scrollcue` keyframes, `data-hero-mark`/`data-foot-mark` JS, `mail` icon, unused images (`contact-bg*`, `icon-512.png`).
+- Removed from the project folder: superseded zips v2–v8, `_stage*`, `_incoming*`, temp files, `AM99-Website-Images.rar`, `WHAT-WE-DID.md`, `IMAGE-PROMPTS.md`, and the `_backup-img*` originals (all still in git history: `git show 5f78517:_backup-img/<file>`; prompt packs likewise).
+
+**Not done yet (needs the user's OK — it downloads files):** self-host GSAP, ScrollTrigger, Lenis and the Geist fonts instead of cdnjs/unpkg/Google Fonts. Those four third-party origins are the biggest remaining slowdown (first-visit loader and `load` wait on them).
+**Not deployed yet:** this pass exists locally and in git only. After deploying, check `curl -sI <site>/` shows no `Set-Cookie` and look at `x-hcdn-cache-status`; also submit one real test enquiry on the live site and delete it.
+
+## 0. LATEST UPDATE (2026-11-27 → 2026-11-30)
 
 **Live site is current:** https://dear-lawngreen-pigeon-65.hostingersite.com/ (client calls it **"Option B"**, it is **finalised/approved by the client**).
 Latest deployed build = `D:\AM99\AM99-website-upload-v9.zip`; live files were md5-checked identical to `D:\AM99\website` (CSS, brands partial, flags).
@@ -23,8 +39,8 @@ Last full crawl of the live site: **NO ISSUES**. Previous zips v2–v8 are super
    - **Kept as real client photos:** all `proj-*`, the other `gallery-*` images, `video-poster`/entrance-door video, `proj-glazed-residence-wide` (file kept, no longer used by stats).
    - Pipeline used: a throw-away PHP GD script (center-crop → WebP q82; banners 1280×720 + `-sm` 720w; portraits 960×1280; blog 1200×675), then it rewrites `content/media.json`
      (`name => [w,h,alt]`) with new alt text. Home hero captions were reworded to neutral text ("Dark-Framed Glazing", "Arched Window Design", "Gridded uPVC Windows")
-     because the slides are no longer real projects. Originals are backed up in `D:\AM99\_backup-img`, `_backup-img2`, `_backup-img3`.
-   - The prompt packs given to the user for ChatGPT are in `D:\AM99\IMAGE-PROMPTS.md` (first set) — later batches were pasted in chat (hero/pages/blog/about 18 images; 16 service images).
+     because the slides are no longer real projects. Originals of the replaced photos are in git history (`git show 5f78517:_backup-img/<file>`, also `_backup-img2`, `_backup-img3`).
+   - The ChatGPT prompt packs (`IMAGE-PROMPTS.md`) are in the same commit; later batches were pasted in chat.
    - FAQs now has its own banner (`page-faqs-banner`; `pages/faqs.php` + the loader mapping in `includes/content.php`).
    - ⚠ `gallery-gold-grid` and `gallery-residential-entrance` also appear in the Projects "Installation gallery" (otherwise real photos) — they are now generated images. Tell the user if the client wants only real photos there (originals in `_backup-img2`).
 3. **Partner brands (client request, 2026-11-28):** `includes/data.php` has `$BRANDS` (uPVC profiles: VEKA, aluplast = Germany; Deceuninck = Belgium; Wintech, Winer, AŞAŞPEN = Turkey)
@@ -50,7 +66,7 @@ Last full crawl of the live site: **NO ISSUES**. Previous zips v2–v8 are super
 
 ### Deploy recipe that works now (use this, not the older one in §6 step 2–4)
 1. `cd D:\AM99\website && npm run build`
-2. PowerShell: `robocopy 'D:\AM99\website' $stage /E /XD node_modules src .claude /XF package.json package-lock.json tailwind.config.js .gitignore config.local.php enquiries.log google-reviews.json`, then
+2. PowerShell: `robocopy 'D:\AM99\website' $stage /E /XD node_modules src .claude /XF package.json package-lock.json tailwind.config.js .gitignore config.local.php enquiries.log google-reviews.json .form-secret rate-*.stamp`, then
    `Push-Location $stage; & "$env:SystemRoot\System32\tar.exe" -a -c -f 'D:\AM99\AM99-website-upload-vN.zip' *` — **use the full `System32\tar.exe` path; Git Bash `tar` is first on PATH and fails on `D:\` ("Cannot connect to D: resolve failed")**.
 3. Bash: `scp -o BatchMode=yes <zip> pexdel:domains/dear-lawngreen-pigeon-65.hostingersite.com/` then
    `ssh pexdel 'cd ~/domains/dear-lawngreen-pigeon-65.hostingersite.com/public_html && unzip -oq ../<zip> && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} + && chmod -R 775 storage'`
@@ -62,7 +78,7 @@ Last full crawl of the live site: **NO ISSUES**. Previous zips v2–v8 are super
 - Browser pane + lazy images/animations: screenshots of banners can be blank/dark because `loading=lazy` images and GSAP reveals haven't run. Force: set `img.loading='eager'`, add `is-in` to `[data-reveal],[data-mask],[data-clip],[data-split]`, remove `#loader`. Not a bug.
 - Big multi-line Bash heredocs containing quotes can break the shell parse; use the Write/Edit tools for PHP/CSS files.
 - The image generator MCP ran out of credits (818 credits per image) — that is why the user generates images in ChatGPT and sends WebP zips.
-- Temporary folders safe to delete: `D:\AM99\_incoming*`, `_stage*`, `_sheet*.jpg`, `_crawl*.txt`, `_btn3d.css`, `_input.css.bak`/`_input.new`.
+- Temporary folders (`_incoming*`, `_stage*`, `_sheet*`, `_crawl*`, …) were deleted on 2026-12-06; `.gitignore` keeps any new ones out of git.
 - The user's EOD-style report format (for the agency): short numbered sections of past-tense bullets; one was written for 2026-11-28.
 
 ---

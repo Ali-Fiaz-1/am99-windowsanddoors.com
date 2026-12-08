@@ -20,9 +20,11 @@ function url(string $path = ''): string
 /** Asset URL with cache-busting version from file mtime. */
 function asset(string $path): string
 {
+    static $memo = [];
+    if (isset($memo[$path])) return $memo[$path];
     $file = ROOT_PATH . '/assets/' . ltrim($path, '/');
     $v = is_file($file) ? '?v=' . filemtime($file) : '';
-    return url('assets/' . ltrim($path, '/')) . $v;
+    return $memo[$path] = url('assets/' . ltrim($path, '/')) . $v;
 }
 
 /**
@@ -31,9 +33,11 @@ function asset(string $path): string
  */
 function img(string $name, string $alt, array $opts = []): string
 {
+    global $MEDIA;
     $base = ROOT_PATH . '/assets/img/' . $name;
     $src  = 'img/' . $name . '.webp';
-    [$w, $h] = @getimagesize($base . '.webp') ?: [1280, 720];
+    // Dimensions come from content/media.json (no file read per image); fall back to the file itself.
+    [$w, $h] = isset($MEDIA[$name][0], $MEDIA[$name][1]) ? [(int) $MEDIA[$name][0], (int) $MEDIA[$name][1]] : (@getimagesize($base . '.webp') ?: [1280, 720]);
 
     $srcset = '';
     if (is_file($base . '-sm.webp')) {
@@ -60,7 +64,6 @@ function icon(string $name, string $class = 'h-5 w-5'): string
         'phone'    => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
         'pin'      => '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
         'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-        'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         'chev'     => '<path d="m6 9 6 6 6-6"/>',
         'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
         'up'       => '<path d="M12 19V5M6 11l6-6 6 6"/>',
@@ -103,13 +106,37 @@ function fill_words(string $text): string
     return implode(' ', array_map(fn($w) => '<span class="fill-word">' . e($w) . '</span>', preg_split('/\s+/', trim($text))));
 }
 
-/** CSRF token for forms. */
+/** Secret for signing form tokens: config.local.php 'secret', else a random key kept in storage/. */
+function form_secret(): string
+{
+    global $CONFIG;
+    static $secret = null;
+    if ($secret !== null) return $secret;
+    if (!empty($CONFIG['secret'])) return $secret = (string) $CONFIG['secret'];
+    $file = ROOT_PATH . '/storage/.form-secret';
+    $secret = is_file($file) ? trim((string) @file_get_contents($file)) : '';
+    if (strlen($secret) < 32) {
+        $secret = bin2hex(random_bytes(32));
+        if (!is_dir(dirname($file))) @mkdir(dirname($file), 0750, true);
+        @file_put_contents($file, $secret, LOCK_EX);
+        @chmod($file, 0600);
+    }
+    return $secret;
+}
+
+/** Stateless CSRF token for forms: "<issued-at>.<hmac>". Same for everyone within the hour, so pages stay cacheable. */
 function csrf_token(): string
 {
-    if (empty($_SESSION['csrf'])) {
-        $_SESSION['csrf'] = bin2hex(random_bytes(32));
-    }
-    return $_SESSION['csrf'];
+    $ts = (string) (intdiv(time(), 3600) * 3600);
+    return $ts . '.' . hash_hmac('sha256', $ts, form_secret());
+}
+
+/** Valid, and issued within the last 24 hours. */
+function csrf_valid(string $token): bool
+{
+    [$ts, $sig] = array_pad(explode('.', $token, 2), 2, '');
+    if (!ctype_digit($ts) || time() - (int) $ts > 86400 || (int) $ts > time()) return false;
+    return hash_equals(hash_hmac('sha256', $ts, form_secret()), $sig);
 }
 
 /** Is this the current page? Used for aria-current in the menu. */

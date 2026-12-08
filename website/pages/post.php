@@ -2,12 +2,13 @@
 /** Blog article. */
 $post = $POSTS[$ROUTE['params']['i']];
 $body = (string) @file_get_contents(ROOT_PATH . '/content/posts/' . $post['slug'] . '.html');
+$body = (published_page()['body']['html'] ?? '') ?: $body;   // cleaned by the dashboard before publishing
 
 // Anchor ids for h2s + table of contents
 $toc = [];
 $body = preg_replace_callback('#<h2>(.*?)</h2>#', function ($m) use (&$toc) {
-    $id = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strip_tags($m[1]))), '-');
-    $toc[] = [$id, strip_tags($m[1])];
+    $id = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'))), '-');
+    $toc[] = [$id, html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')];
     return '<h2 id="' . $id . '">' . $m[1] . '</h2>';
 }, $body);
 

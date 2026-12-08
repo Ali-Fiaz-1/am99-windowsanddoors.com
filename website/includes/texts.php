@@ -75,6 +75,52 @@ function text_sections(string $kind): array
         ];
     }
 
+    $hero = fn(string $text) => ['Top banner (always first)', ['lead' => ['Introduction', $text]]];
+    $titled = fn(string $name, string $prefix, string $h2, ?string $p = null) => [$name, ["{$prefix}_h2" => ['Heading', $h2]] + ($p === null ? [] : ["{$prefix}_p" => ['Paragraph', $p]])];
+
+    if ($kind === 'services') {
+        $s = $content['services_page'];
+        $lead = ['intro_h2' => ['Heading', $s['lead']['h2']]];
+        foreach ($s['lead']['paras'] as $i => $p) $lead["intro_p$i"] = ['Paragraph ' . ($i + 1), $p];
+        $out = ['hero' => $hero($s['intro']), 'intro' => ['All services introduction', $lead]];
+        foreach ($s['groups'] as $i => $g) $out["group$i"] = $titled('Service group ' . ($i + 1), "group$i", $g['h2'], $g['intro']);
+        return $out + [
+            'why' => $titled('Why choose us', 'why', WHY_TITLE, WHY_INTRO),
+            'quote' => ['Quote form', []],
+        ];
+    }
+    if ($kind === 'projects') {
+        return [
+            'hero' => $hero('A look at the windows, doors and glass work we design, fabricate and install.'),
+            'grid' => $titled('Project photos', 'grid', 'Recent Window & Door Installations', 'All projects undertaken by AM99 Group will contribute to and enhance the portfolio, experience, and credibility of AM99 Windows and Doors.'),
+            'gallery' => $titled('Installation gallery', 'gallery', 'From the Installation Gallery', 'Windows, entrances and details photographed by our team on site across Lahore.'),
+            'explore' => ['Our services', []],
+            'quote' => $titled('Quote form', 'quote', 'Planning a Project?', 'Tell us what you need and our team will get back to you with a free quote.'),
+        ];
+    }
+    if ($kind === 'blog') {
+        return [
+            'hero' => $hero('Advice on choosing, caring for and upgrading your windows and doors.'),
+            'articles' => $titled('Articles', 'articles', 'All articles'),
+            'quote' => $titled('Quote form', 'quote', 'Have a Question About Your Project?', 'Send us your questions or dimensions and our team will get back to you with advice and a free quote.'),
+        ];
+    }
+    if ($kind === 'contact') {
+        return [
+            'hero' => $hero('Call, message or visit our Lahore office and our team will get back to you.'),
+            'details' => $titled('Contact details and map', 'details', 'We Would Love to Hear From You', 'Whether it is a single window or a full building, tell us about your project — by phone, WhatsApp, or a visit to our office.'),
+            'quote' => ['Quote form', []],
+        ];
+    }
+    if ($kind === 'faqs') {
+        return [
+            'hero' => $hero('Quick answers about our systems, site visits, installation and quotes.'),
+            'faqs' => $titled('Questions and answers', 'faqs', 'Answers to Common Questions'),
+            'explore' => $titled('What we offer', 'explore', 'Explore What We Offer'),
+            'quote' => ['Quote form', []],
+        ];
+    }
+
     // Service group pages
     $titles = ['windows-and-doors' => ['Windows & Doors', 0], 'glass-work' => ['Glass Work', 1], 'other-installations' => ['Other Installations', 2]];
     if (!isset($titles[$kind])) return [];
@@ -98,7 +144,8 @@ function text_sections(string $kind): array
 function text_kind(string $path): ?string
 {
     if ($path === '') return 'home';
-    if ($path === 'about-us/') return 'about';
+    $fixed = ['about-us/' => 'about', 'services/' => 'services', 'projects/' => 'projects', 'blog/' => 'blog', 'contact-us/' => 'contact', 'faqs/' => 'faqs'];
+    if (isset($fixed[$path])) return $fixed[$path];
     return preg_match('#^services/([a-z-]+)/$#', $path, $m) ? $m[1] : null;
 }
 
@@ -108,7 +155,8 @@ function tx(string $key): string
     global $ROUTE;
     $own = published_page()['body']['texts'][$key] ?? '';
     if ($own !== '') return $own;
-    $kind = match ($ROUTE['page'] ?? '') { 'home' => 'home', 'about' => 'about', 'category' => $ROUTE['params']['cat'], default => '' };
+    $kind = match ($ROUTE['page'] ?? '') { 'home' => 'home', 'about' => 'about', 'category' => $ROUTE['params']['cat'],
+        'services', 'projects', 'blog', 'contact', 'faqs' => $ROUTE['page'], default => '' };
     foreach (text_sections($kind) as [, $fields]) {
         if (isset($fields[$key])) return $fields[$key][1];
     }

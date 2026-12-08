@@ -5,12 +5,14 @@ $page_desc  = 'Advice on choosing, caring for and upgrading your windows, doors 
 $body_class = 'page-blog';
 require ROOT_PATH . '/includes/header.php';
 
-$hero = ['title' => 'News, Tips & Updates', 'intro' => 'Advice on choosing, caring for and upgrading your windows and doors.', 'image' => 'page-blog-banner', 'mark' => 'Journal', 'eyebrow' => 'Blog',
+$hero = ['title' => 'News, Tips & Updates', 'intro' => tx('lead'), 'image' => 'page-blog-banner', 'mark' => 'Journal', 'eyebrow' => 'Blog',
     'crumbs' => [['Home', ''], ['Blog', null]], 'compact' => true, 'facts' => false];
 require ROOT_PATH . '/partials/page-hero.php';
 
 $featured = $POSTS[0];
 $cats = array_values(array_unique(array_merge(...array_map(fn($p) => $p['cats'], $POSTS))));
+$SEC = [];
+ob_start();
 ?>
 
 <section class="relative bg-paper py-24 md:py-32">
@@ -35,7 +37,7 @@ $cats = array_values(array_unique(array_merge(...array_map(fn($p) => $p['cats'],
 
     <!-- Filter -->
     <div class="mt-16 flex flex-wrap items-center justify-between gap-6">
-      <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-light" data-reveal>All articles</h2>
+      <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-light" data-reveal><?= e(tx('articles_h2')) ?></h2>
       <div class="liquid-light inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1.5 no-scrollbar" role="tablist" data-reveal>
         <button type="button" class="proj-filter is-active shrink-0 rounded-full px-5 py-2.5 text-sm font-medium" data-post-filter="all">All</button>
         <?php foreach ($cats as $c): ?><button type="button" class="proj-filter shrink-0 rounded-full px-5 py-2.5 text-sm font-medium" data-post-filter="<?= e($c) ?>"><?= e($c) ?></button><?php endforeach; ?>
@@ -50,6 +52,10 @@ $cats = array_values(array_unique(array_merge(...array_map(fn($p) => $p['cats'],
 </section>
 
 <?php
-$quote = ['title' => 'Have a Question About Your Project?', 'intro' => 'Send us your questions or dimensions and our team will get back to you with advice and a free quote.', 'index' => 'Contact', 'source' => 'blog'];
+$SEC['articles'] = ob_get_clean();
+ob_start();
+$quote = ['title' => tx('quote_h2'), 'intro' => tx('quote_p'), 'index' => 'Contact', 'source' => 'blog'];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+print_sections($SEC);
 require ROOT_PATH . '/includes/footer.php';

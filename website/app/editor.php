@@ -17,8 +17,10 @@ if ($kind !== null) {
     $saved = $record['body'] !== null ? (json_decode($record['body'], true) ?: []) : [];
     $body = $draft['body'] ?? $saved + ['texts' => [], 'order' => [], 'hidden' => []];
 }
-$readBody = fn(?array $b) => $isService ? service_body_input($b, $_POST['body'] ?? null)
-    : ($kind !== null ? texts_input($kind, $b, $_POST['body'] ?? null) : null);
+$isPost = $record['type'] === 'post';
+if ($isPost) $body = $draft['body'] ?? (json_decode($record['body'] ?? '', true) ?: []);
+$readBody = fn(?array $b) => $isPost ? post_input($record['path'], $b, $_POST['body'] ?? null) : ($isService ? service_body_input($b, $_POST['body'] ?? null)
+    : ($kind !== null ? texts_input($kind, $b, $_POST['body'] ?? null) : null));
 $withBody = fn(array $fields, ?array $b) => $b === null ? $fields : $fields + ['body' => $b];
 
 if ($post) {
@@ -37,7 +39,7 @@ if ($post) {
     if ($action === 'publish') {
         $data = page_input($_POST);
         $body = $readBody($body);
-        $problems = array_merge(page_problems($data), $isService ? service_problems($body) : []);
+        $problems = array_merge(page_problems($data), $isService ? service_problems($body) : [], $isPost ? post_problems($body) : []);
         if (!$problems) {
             page_publish($record, $data, $body);
             log_activity('page published', $name);
@@ -76,6 +78,6 @@ $done = [
 
 admin_view('editor', [
     'page' => 'pages', 'title' => $record['path'] === '' ? 'Home page' : '/' . $record['path'], 'user' => $user,
-    'record' => $record, 'data' => $data, 'body' => $body, 'isNew' => $isNew, 'kind' => $kind, 'problems' => $problems, 'done' => $done,
+    'record' => $record, 'data' => $data, 'body' => $body, 'isNew' => $isNew, 'isPost' => $isPost, 'kind' => $kind, 'problems' => $problems, 'done' => $done,
     'revisions' => page_revisions($id), 'hasDraft' => $record['draft'] !== null || $problems !== [],
 ]);

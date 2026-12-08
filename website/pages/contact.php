@@ -5,7 +5,7 @@ $page_desc  = 'Call, message or visit the AM99 office on Ring Road, Lahore. Mond
 $body_class = 'page-contact';
 require ROOT_PATH . '/includes/header.php';
 
-$hero = ['title' => 'Contact Us', 'intro' => 'Call, message or visit our Lahore office and our team will get back to you.', 'image' => 'page-contact-banner', 'mark' => 'Contact', 'eyebrow' => 'Get in touch',
+$hero = ['title' => 'Contact Us', 'intro' => tx('lead'), 'image' => 'page-contact-banner', 'mark' => 'Contact', 'eyebrow' => 'Get in touch',
     'crumbs' => [['Home', ''], ['Contact Us', null]], 'compact' => true, 'cta' => 'Send a Request', 'cta_url' => 'contact-us/#contact'];
 require ROOT_PATH . '/partials/page-hero.php';
 
@@ -15,11 +15,13 @@ $cards = [
     ['whatsapp', 'WhatsApp', 'Message us on WhatsApp', $SITE['whatsapp'], 'Start chat', true],
     ['clock', 'Opening Hours', $SITE['hours'], null, '', false],
 ];
+$SEC = [];
+ob_start();
 ?>
 
 <section class="relative bg-paper py-24 md:py-32">
   <div class="container">
-    <?php $sh = ['label' => 'Get in Touch', 'title' => 'We Would Love to Hear From You', 'intro' => 'Whether it is a single window or a full building, tell us about your project — by phone, WhatsApp, or a visit to our office.']; require ROOT_PATH . '/partials/section-head.php'; ?>
+    <?php $sh = ['label' => 'Get in Touch', 'title' => tx('details_h2'), 'intro' => tx('details_p')]; require ROOT_PATH . '/partials/section-head.php'; ?>
 
     <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ($cards as [$ic, $t, $v, $href, $act, $ext]): ?>
@@ -59,6 +61,10 @@ $cards = [
 </section>
 
 <?php
+$SEC['details'] = ob_get_clean();
+ob_start();
 $quote = ['index' => 'Quote', 'source' => 'contact'];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+print_sections($SEC);
 require ROOT_PATH . '/includes/footer.php';

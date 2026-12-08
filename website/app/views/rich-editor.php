@@ -1,0 +1,23 @@
+<?php defined('ROOT_PATH') or exit;
+$html = ($body['html'] ?? '') ?: post_default($record['path']);
+$links = db()->query("SELECT path, h1 FROM pages WHERE status = 'published' ORDER BY path")->fetchAll();
+?>
+<p class="note">Article text. Headings 2 build the “In this article” list.</p>
+<div class="rt-bar" hidden>
+  <select data-block aria-label="Text style"><option value="">Style…</option><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option><option value="h5">Heading 5</option><option value="h6">Heading 6</option><option value="blockquote">Quote</option></select>
+  <button type="button" class="quiet" data-cmd="bold"><b>B</b></button>
+  <button type="button" class="quiet" data-cmd="italic"><i>I</i></button>
+  <button type="button" class="quiet" data-cmd="insertUnorderedList">Bullets</button>
+  <button type="button" class="quiet" data-cmd="insertOrderedList">Numbers</button>
+  <button type="button" class="quiet" data-table>Table</button>
+  <select data-link aria-label="Link to a page"><option value="">Link to a page…</option><?php foreach ($links as $l): ?><option value="<?= e(url($l['path'])) ?>"><?= e($l['h1']) ?></option><?php endforeach; ?></select>
+  <button type="button" class="quiet" data-url>Web link</button>
+  <button type="button" class="quiet" data-cmd="unlink">Remove link</button>
+  <select data-image aria-label="Insert image"><option value="">Insert image…</option>
+    <?php foreach (glob(ROOT_PATH . '/assets/img/*.webp') as $file): $name = basename($file, '.webp'); if (preg_match('/-(sm|m|thumb)$/', $name)) continue; ?>
+      <option value="<?= e(asset('img/' . $name . '.webp')) ?>"><?= e($name) ?></option>
+    <?php endforeach; ?>
+  </select>
+</div>
+<div class="rt" data-rt contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article text" hidden></div>
+<label class="rt-source">Article HTML<textarea name="body[html]" rows="16" data-rt-source><?= e($html) ?></textarea></label>

@@ -5,17 +5,19 @@ $page_desc  = 'A look at the windows, doors and glass work AM99 designs, fabrica
 $body_class = 'page-projects';
 require ROOT_PATH . '/includes/header.php';
 
-$hero = ['title' => 'Our Projects', 'intro' => 'A look at the windows, doors and glass work we design, fabricate and install.', 'image' => 'page-projects-banner', 'mark' => 'Projects', 'eyebrow' => 'Selected work',
+$hero = ['title' => 'Our Projects', 'intro' => tx('lead'), 'image' => 'page-projects-banner', 'mark' => 'Projects', 'eyebrow' => 'Selected work',
     'crumbs' => [['Home', ''], ['Projects', null]], 'compact' => true];
 require ROOT_PATH . '/partials/page-hero.php';
 
 $used = array_unique(array_merge(...array_map(fn($p) => $p[2], $PROJECT_LIST)));
 $filters = array_merge(['all' => 'All'], array_intersect_key(array_map(fn($s) => $s['menu'], $SERVICES), array_flip($used)));
+$SEC = [];
+ob_start();
 ?>
 
 <section class="relative bg-paper py-24 md:py-32">
   <div class="container">
-    <?php $sh = ['label' => 'Our Projects', 'index' => count($PROJECT_LIST) . ' projects', 'title' => 'Recent Window & Door Installations', 'intro' => 'All projects undertaken by AM99 Group will contribute to and enhance the portfolio, experience, and credibility of AM99 Windows and Doors.']; require ROOT_PATH . '/partials/section-head.php'; ?>
+    <?php $sh = ['label' => 'Our Projects', 'index' => count($PROJECT_LIST) . ' projects', 'title' => tx('grid_h2'), 'intro' => tx('grid_p')]; require ROOT_PATH . '/partials/section-head.php'; ?>
 
     <!-- Filter -->
     <div class="liquid-light mt-12 inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1.5 no-scrollbar" role="tablist" aria-label="Filter projects" data-reveal>
@@ -60,11 +62,12 @@ $filters = array_merge(['all' => 'All'], array_intersect_key(array_map(fn($s) =>
   </div>
 </section>
 
+<?php $SEC['grid'] = ob_get_clean(); ob_start(); ?>
 <!-- Installation gallery -->
 <section class="relative mx-2 my-2 overflow-hidden rounded-[1.75rem] bg-ink py-20 text-white md:mx-4 md:my-4 md:rounded-[2.5rem] md:py-28">
   <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_0%_0%,rgba(91,107,120,.45),transparent_60%)]"></div>
   <div class="container relative">
-    <?php $sh = ['label' => 'On Site', 'index' => count($PROJECT_GALLERY) . ' photos', 'title' => 'From the Installation Gallery', 'intro' => 'Windows, entrances and details photographed by our team on site across Lahore.', 'dark' => true]; require ROOT_PATH . '/partials/section-head.php'; ?>
+    <?php $sh = ['label' => 'On Site', 'index' => count($PROJECT_GALLERY) . ' photos', 'title' => tx('gallery_h2'), 'intro' => tx('gallery_p'), 'dark' => true]; require ROOT_PATH . '/partials/section-head.php'; ?>
     <div class="mt-14 columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
       <?php foreach ($PROJECT_GALLERY as $g): ?>
         <a href="<?= e(asset('img/' . $g . '.webp')) ?>" class="group relative mb-3 block break-inside-avoid overflow-hidden rounded-[1.25rem] md:mb-4" data-lightbox="gallery" data-caption="<?= e(media_alt($g)) ?>" data-reveal>
@@ -78,9 +81,15 @@ $filters = array_merge(['all' => 'All'], array_intersect_key(array_map(fn($s) =>
 </section>
 
 <?php
+$SEC['gallery'] = ob_get_clean();
+ob_start();
 $explore = [];
 require ROOT_PATH . '/partials/explore.php';
+$SEC['explore'] = ob_get_clean();
+ob_start();
 
-$quote = ['title' => 'Planning a Project?', 'intro' => 'Tell us what you need and our team will get back to you with a free quote.', 'index' => 'Contact', 'source' => 'projects'];
+$quote = ['title' => tx('quote_h2'), 'intro' => tx('quote_p'), 'index' => 'Contact', 'source' => 'projects'];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+print_sections($SEC);
 require ROOT_PATH . '/includes/footer.php';

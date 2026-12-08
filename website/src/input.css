@@ -462,6 +462,14 @@
 .prose-am ul { list-style: none; padding: 0; }
 .prose-am li { position: relative; padding-left: 1.75rem; }
 .prose-am li + li { margin-top: .6em; }
+.prose-am ol { list-style: decimal; padding-left: 1.5rem; }
+.prose-am ol li { padding-left: .25rem; }
+.prose-am ol li::before { content: none; }
+.prose-am a { color: #94732B; text-decoration: underline; }
+.prose-am img { height: auto; border-radius: 1.25rem; }
+.prose-am table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+.prose-am th, .prose-am td { border: 1px solid rgba(20,24,28,.15); padding: .6em .8em; text-align: left; }
+.prose-am h4, .prose-am h5, .prose-am h6 { margin-top: 1.5em; font-weight: 600; color: #14181C; }
 .prose-am li::before { content: ""; position: absolute; left: 0; top: .7em; width: .55rem; height: .55rem; transform: rotate(45deg); background: #D6B15B; }
 .prose-am blockquote {
   margin: 2.2em 0; padding: 1.75rem 2rem; border-radius: 1.5rem; font-size: 1.25rem; line-height: 1.5; font-weight: 300; color: #14181C;

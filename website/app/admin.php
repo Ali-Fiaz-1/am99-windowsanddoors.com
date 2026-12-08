@@ -10,6 +10,7 @@ require __DIR__ . '/db.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/pages.php';
 require __DIR__ . '/sections.php';
+require __DIR__ . '/richtext.php';
 
 /** slug => [menu label, phase that builds it] */
 const ADMIN_MENU = [

@@ -68,3 +68,12 @@ td:nth-child(2) { overflow-wrap: anywhere; white-space: normal; }
 .move { display: flex; gap: 4px; }
 .move button { padding: 4px 10px; }
 .pair { display: grid; gap: 8px; padding-top: 10px; border-top: 1px dashed #ddd6cb; }
+.rt-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+.rt-bar button, .rt-bar select { padding: 6px 10px; font-size: 14px; }
+.rt-bar select { max-width: 190px; }
+.rt { min-height: 320px; max-height: 60vh; overflow: auto; padding: 14px 16px; border: 1px solid #c9c3b8; border-radius: 8px; }
+.rt img { max-width: 100%; height: auto; }
+.rt table { border-collapse: collapse; }
+.rt th, .rt td { border: 1px solid #c9c3b8; white-space: normal; }
+.rt blockquote { border-left: 3px solid #94732B; margin-left: 0; padding-left: 14px; }
+[hidden] { display: none !important; }

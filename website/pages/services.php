@@ -6,10 +6,12 @@ $page_desc  = mb_strimwidth($P['intro'], 0, 158, '…');
 $body_class = 'page-services';
 require ROOT_PATH . '/includes/header.php';
 
-$hero = ['title' => $P['title'], 'intro' => $P['intro'], 'image' => 'page-services-banner', 'mark' => 'Services', 'eyebrow' => '16 services · 3 specialisms',
+$hero = ['title' => $P['title'], 'intro' => tx('lead'), 'image' => 'page-services-banner', 'mark' => 'Services', 'eyebrow' => '16 services · 3 specialisms',
     'crumbs' => [['Home', ''], ['Services', null]]];
 require ROOT_PATH . '/partials/page-hero.php';
 $keys = array_keys($SERVICES);
+$SEC = [];
+ob_start();
 ?>
 
 <!-- Lead -->
@@ -18,7 +20,7 @@ $keys = array_keys($SERVICES);
     <div class="section-rule border-ink/15 text-ink/60"><span class="label" data-reveal>All Services</span><span class="ml-auto font-mono text-label uppercase" data-reveal>Under one roof</span></div>
     <div class="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
       <div class="lg:col-span-6">
-        <h2 class="text-h2 font-light text-balance" data-split><?= e($P['lead']['h2']) ?></h2>
+        <h2 class="text-h2 font-light text-balance" data-split><?= e(tx('intro_h2')) ?></h2>
         <!-- Photo panel with glass stats -->
         <figure class="relative mt-10 md:mt-14" data-reveal>
           <div class="grid grid-cols-5 gap-3">
@@ -38,7 +40,7 @@ $keys = array_keys($SERVICES);
         </figure>
       </div>
       <div class="self-start lg:sticky lg:top-32 lg:col-span-5 lg:col-start-8">
-        <?php foreach ($P['lead']['paras'] as $p): ?><p class="lead text-ink/75" data-reveal><?= e($p) ?></p><?php endforeach; ?>
+        <?php foreach (array_keys($P['lead']['paras']) as $i): ?><p class="lead text-ink/75" data-reveal><?= e(tx("intro_p$i")) ?></p><?php endforeach; ?>
         <!-- Specialism index -->
         <div class="mt-10 space-y-3">
           <?php foreach ($SERVICES as $k => $svc): ?>
@@ -54,11 +56,12 @@ $keys = array_keys($SERVICES);
   </div>
 </section>
 
-<?php foreach ($P['groups'] as $gi => $g): $k = $keys[$gi]; $svc = $SERVICES[$k]; $dark = $gi === 1; ?>
+<?php $SEC['intro'] = ob_get_clean(); ?>
+<?php foreach ($P['groups'] as $gi => $g): $k = $keys[$gi]; $svc = $SERVICES[$k]; $dark = $gi === 1; ob_start(); ?>
   <section id="<?= e($k) ?>" class="relative scroll-mt-28 <?= $dark ? 'mx-2 my-2 overflow-hidden rounded-[1.75rem] bg-ink text-white md:mx-4 md:my-4 md:rounded-[2.5rem]' : ($gi === 2 ? 'bg-paper' : 'bg-paper-2') ?> py-24 md:py-32">
     <?php if ($dark): ?><div class="absolute inset-0 -z-0 bg-[radial-gradient(70%_60%_at_100%_0%,rgba(91,107,120,.45),transparent_60%)]"></div><?php endif; ?>
     <div class="container relative">
-      <?php $sh = ['label' => $svc['title'], 'index' => '0' . ($gi + 1) . ' / 03', 'title' => $g['h2'], 'intro' => $g['intro'], 'dark' => $dark]; require ROOT_PATH . '/partials/section-head.php'; ?>
+      <?php $sh = ['label' => $svc['title'], 'index' => '0' . ($gi + 1) . ' / 03', 'title' => tx("group{$gi}_h2"), 'intro' => tx("group{$gi}_p"), 'dark' => $dark]; require ROOT_PATH . '/partials/section-head.php'; ?>
       <div class="mt-14 grid gap-4 md:mt-16 md:grid-cols-2 <?= count($g['items']) > 4 ? 'lg:grid-cols-3' : 'xl:grid-cols-4' ?>">
         <?php foreach ($svc['items'] as $i => [$label, $href]): $sl = basename(rtrim($href, '/')); $d = $g['items'][$i]['d'] ?? ''; ?>
           <a href="<?= e(url($href)) ?>" class="<?= $dark ? 'liquid' : 'liquid-light' ?> group flex flex-col overflow-hidden rounded-[1.5rem] p-3" data-reveal>
@@ -80,13 +83,18 @@ $keys = array_keys($SERVICES);
       <div class="mt-10" data-reveal><a href="<?= e(url($svc['url'])) ?>" class="btn <?= $dark ? 'btn-gold' : 'btn-ink' ?>"><span>View <?= e($svc['menu']) ?></span><span class="arrow">→</span></a></div>
     </div>
   </section>
-<?php endforeach; ?>
+<?php $SEC["group$gi"] = ob_get_clean(); endforeach; ?>
 
 <?php
-$why = ['title' => 'Thoughtful Design. Quality Workmanship. Professional Installation.', 'intro' => 'Choosing the right glass and window company matters. AM99 focuses on practical solutions, careful execution, and dependable project assistance to help bring your ideas to life.',
+ob_start();
+$why = ['title' => tx('why_h2'), 'intro' => tx('why_p'),
     'items' => array_map(fn($w) => ['t' => $w[1], 'd' => $w[2], 'icon' => $w[0]], $WHY), 'index' => 'The AM99 difference'];
 require ROOT_PATH . '/partials/why.php';
+$SEC['why'] = ob_get_clean();
+ob_start();
 
 $quote = ['index' => 'Contact', 'source' => 'services'];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+print_sections($SEC);
 require ROOT_PATH . '/includes/footer.php';

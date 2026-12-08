@@ -23,7 +23,7 @@ $check = function (string $name, string $label) use ($data) {
 
       <fieldset data-tab="Content">
         <?php $field('h1', 'H1 (main heading)') ?>
-        <?php if ($kind !== null): require __DIR__ . '/text-sections.php'; elseif ($body !== null): require __DIR__ . '/service-sections.php'; else: ?>
+        <?php if ($isPost): require __DIR__ . '/rich-editor.php'; elseif ($kind !== null): require __DIR__ . '/text-sections.php'; elseif ($body !== null): require __DIR__ . '/service-sections.php'; else: ?>
           <p class="note">Section editing for this kind of page is not built yet.</p>
         <?php endif; ?>
       </fieldset>

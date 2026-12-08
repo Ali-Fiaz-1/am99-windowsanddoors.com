@@ -54,3 +54,54 @@ document.querySelectorAll('.sections [data-move]').forEach((b) => b.addEventList
 document.querySelectorAll('.sections [data-show]').forEach((box) => box.addEventListener('change', () => {
   box.closest('.sec').querySelector('input[name="body[hidden][]"]').disabled = box.checked;
 }));
+
+/* Rich text for blog posts. The server cleans whatever is sent. */
+(() => {
+  const area = document.querySelector('[data-rt]');
+  if (!area) return;
+  const source = document.querySelector('[data-rt-source]');
+  const bar = document.querySelector('.rt-bar');
+  const form = source.closest('form');
+  // DOMParser does not run scripts or load anything while parsing.
+  area.append(...new DOMParser().parseFromString(source.value, 'text/html').body.childNodes);
+  area.hidden = bar.hidden = false;
+  source.closest('label').hidden = true;
+  const sync = () => { source.value = area.innerHTML; form.dispatchEvent(new Event('input')); };
+  area.addEventListener('input', (e) => { e.stopPropagation(); sync(); });
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+
+  let saved = null;
+  document.addEventListener('selectionchange', () => {
+    const s = getSelection();
+    if (s.rangeCount && area.contains(s.anchorNode)) saved = s.getRangeAt(0).cloneRange();
+  });
+  const run = (cmd, value) => {
+    area.focus();
+    if (saved) { const s = getSelection(); s.removeAllRanges(); s.addRange(saved); }
+    document.execCommand(cmd, false, value);
+    sync();
+  };
+  const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  bar.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd)));
+  const pick = (sel, fn) => bar.querySelector(sel).addEventListener('change', (e) => {
+    e.stopPropagation();
+    if (e.target.value) fn(e.target.value, e.target.selectedOptions[0].textContent);
+    e.target.value = '';
+  });
+  pick('[data-block]', (v) => run('formatBlock', v));
+  pick('[data-link]', (url, label) => {
+    if (saved && !saved.collapsed) run('createLink', url);
+    else run('insertHTML', `<a href="${esc(url)}">${esc(label)}</a>`);
+  });
+  pick('[data-image]', (src) => {
+    const alt = prompt('Describe the image (leave empty only if it is purely decorative):', '');
+    if (alt === null) return;
+    run('insertHTML', `<p><img src="${esc(src)}" alt="${esc(alt.trim())}"></p>`);
+  });
+  bar.querySelector('[data-url]').addEventListener('click', () => {
+    const url = prompt('Address (https://…)', 'https://');
+    if (url) run('createLink', url);
+  });
+  bar.querySelector('[data-table]').addEventListener('click', () => run('insertHTML',
+    '<table><thead><tr><th>Heading</th><th>Heading</th></tr></thead><tbody><tr><td>Text</td><td>Text</td></tr><tr><td>Text</td><td>Text</td></tr></tbody></table><p><br></p>'));
+})();

@@ -8,11 +8,20 @@ defined('ROOT_PATH') or exit;
 
 const PUBLISHED_FILE = '/storage/published-pages.json';
 
-function published_all(): array
+function published_all(bool $reload = false): array
 {
     static $all = null;
-    if ($all === null) {
+    if ($all === null || $reload) {
         $file = ROOT_PATH . PUBLISHED_FILE;
+        // Preview: a short-lived copy made by a signed-in admin, found only by its random name.
+        $token = $_GET['preview'] ?? '';
+        if (is_string($token) && preg_match('/^[a-f0-9]{32}$/', $token)) {
+            $draft = ROOT_PATH . "/storage/preview/$token.json";
+            if (is_file($draft) && time() - filemtime($draft) < 900) {
+                $file = $draft;
+                if (!defined('AM99_PREVIEW')) define('AM99_PREVIEW', true);
+            }
+        }
         $all = is_file($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
     }
     return $all;
@@ -23,10 +32,13 @@ function published_page(): array
 {
     global $ROUTE;
     if (($ROUTE['status'] ?? 200) !== 200) return [];
-    $uri  = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
-    $path = trim(substr($uri, strlen(BASE_URL)), '/');
-    $path = ($path === '' || $path === 'index.php') ? '' : $path . '/';
-    return published_all()[$path] ?? [];
+    return published_all()[$ROUTE['path'] ?? ''] ?? [];
+}
+
+/** Internal path => public address, only for pages whose address was changed. */
+function published_urls(): array
+{
+    return published_all()['_urls'] ?? [];
 }
 
 /** Published service pages that carry edited sections: slug => [path, body]. */

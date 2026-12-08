@@ -12,7 +12,7 @@ $og_title   = ($pub['og_title'] ?? '') ?: $page_title;
 $og_desc    = ($pub['og_desc'] ?? '') ?: $page_desc;
 $share      = ($pub['og_image'] ?? '') ?: $og_image;
 $robots     = [!empty($pub['noindex']) ? 'noindex' : '', !empty($pub['nofollow']) ? 'nofollow' : ''];
-$robots     = implode(', ', array_filter($robots));
+$robots     = defined('AM99_PREVIEW') ? 'noindex, nofollow' : implode(', ', array_filter($robots));
 ?>
 <!doctype html>
 <html lang="en-PK" class="no-js">
@@ -79,6 +79,7 @@ $robots     = implode(', ', array_filter($robots));
      (left → right, driven by real load progress) and a gold frame draws round the pane. Then the logo glints,
      a light reflection sweeps across and the mist clears outward from the logo.
      Later pages: the mist clears straight away (CSS only). Leaving a page: the glass mists over again. -->
+<?php if (!defined('AM99_PREVIEW')): // the intro would only get in the way of a preview ?>
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-frost">
     <img src="<?= e(loader_image()) ?>" alt="" class="loader-bg" width="720" height="405" decoding="async" fetchpriority="high">
@@ -98,6 +99,7 @@ $robots     = implode(', ', array_filter($robots));
     </div>
   </div>
 </div>
+<?php endif; ?>
 
 
 <header class="site-header" id="siteHeader">

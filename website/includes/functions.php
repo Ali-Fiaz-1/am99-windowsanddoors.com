@@ -14,7 +14,10 @@ function url(string $path = ''): string
     if (preg_match('#^(https?:|tel:|mailto:|\#)#', $path)) {
         return $path;
     }
-    return BASE_URL . '/' . ltrim($path, '/');
+    $path = ltrim($path, '/');
+    $cut = strcspn($path, '?#');
+    $base = substr($path, 0, $cut);
+    return BASE_URL . '/' . (published_urls()[$base] ?? $base) . substr($path, $cut);
 }
 
 /** Asset URL with cache-busting version from file mtime. */
@@ -144,6 +147,6 @@ function is_current(string $path): bool
 {
     $req = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $req = '/' . trim(substr($req, strlen(BASE_URL)), '/');
-    $path = '/' . trim($path, '/');
+    $path = '/' . trim(substr(url(trim($path, '/') === '' ? '' : trim($path, '/') . '/'), strlen(BASE_URL)), '/');
     return $path === '/' ? ($req === '/' || $req === '/index.php') : str_starts_with($req, $path);
 }

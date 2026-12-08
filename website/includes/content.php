@@ -78,6 +78,17 @@ function route_resolve(): array
     $path = trim(substr($uri, strlen(BASE_URL)), '/');
     if ($path === 'index.php') $path = '';
 
+    // Changed and removed addresses (made in the dashboard).
+    $all = published_all();
+    $asked = $path === '' ? '' : $path . '/';
+    $byAddress = array_flip(published_urls());
+    $redirect = $all['_redirects'][$asked] ?? null;
+    if ($redirect && !isset($byAddress[$asked])) {
+        if ($redirect[1] === 410) return ['page' => '404', 'params' => [], 'status' => 410, 'path' => null];
+        header('Location: ' . url($redirect[0]), true, 301);
+        exit;
+    }
+
     // Canonical trailing slash
     if ($path !== '' && !str_ends_with($uri, '/') && !preg_match('/\.[a-z0-9]{2,4}$/i', $uri)) {
         $qs = $_SERVER['QUERY_STRING'] ?? '';
@@ -85,8 +96,11 @@ function route_resolve(): array
         exit;
     }
 
+    if (isset($byAddress[$asked])) $path = rtrim($byAddress[$asked], '/');   // serve the page under its new address
+    $key = $path === '' ? '' : $path . '/';
     $seg = $path === '' ? [] : explode('/', $path);
-    $ok = fn(string $page, array $params = []) => ['page' => $page, 'params' => $params, 'status' => 200];
+    $ok = fn(string $page, array $params = []) => ['page' => $page, 'params' => $params, 'status' => 200, 'path' => $key];
+    if (!empty($all[$key]['body']['custom'])) return $ok('custom');
 
     switch (true) {
         case $seg === []: return $ok('home');
@@ -110,5 +124,5 @@ function route_resolve(): array
             header('Location: ' . asset('img/favicon-32.png'), true, 301);
             exit;
     }
-    return ['page' => '404', 'params' => [], 'status' => 404];
+    return ['page' => '404', 'params' => [], 'status' => 404, 'path' => null];
 }

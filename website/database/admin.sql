@@ -65,3 +65,16 @@ CREATE TABLE IF NOT EXISTS revisions (
 -- Phase 2b: page sections (JSON) and whether a page is live. (MariaDB syntax, as on Hostinger.)
 ALTER TABLE pages ADD COLUMN IF NOT EXISTS body MEDIUMTEXT NULL;
 ALTER TABLE pages ADD COLUMN IF NOT EXISTS status VARCHAR(10) NOT NULL DEFAULT 'published';
+
+-- Phase 2d: public address (when changed), scheduling, and redirects. "path" stays the fixed internal key.
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS url_path VARCHAR(190) NULL;
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS publish_at INT UNSIGNED NULL;
+
+-- to_path is the internal key of the target page. owner_path is the trashed page that made the rule.
+CREATE TABLE IF NOT EXISTS redirects (
+  from_path  VARCHAR(190) NOT NULL,
+  to_path    VARCHAR(190) NOT NULL DEFAULT '',
+  code       SMALLINT UNSIGNED NOT NULL DEFAULT 301,
+  owner_path VARCHAR(190) NULL,
+  PRIMARY KEY (from_path)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -8,6 +8,10 @@ foreach ($SERVICES as $svc) {
 }
 foreach ($POSTS as $p) $urls[] = [$p['url'], .5, $p['iso']];
 
+foreach (published_all() as $path => $row) {
+    if (!empty($row['body']['custom'])) $urls[] = [(string) $path, .5];
+}
+
 header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $u) {

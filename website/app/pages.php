@@ -19,7 +19,7 @@ function page_find(int $id): ?array
 
 function page_list(string $search, string $filter): array
 {
-    $sql = 'SELECT id, path, type, h1, seo_title, meta_desc, noindex, draft IS NOT NULL AS has_draft, status, updated_at FROM pages WHERE 1';
+    $sql = 'SELECT id, path, url_path, publish_at, type, h1, seo_title, meta_desc, noindex, draft IS NOT NULL AS has_draft, status, updated_at FROM pages WHERE ' . ($filter === 'trash' ? "status = 'trash'" : "status <> 'trash'");
     $args = [];
     if ($search !== '') {
         $like = '%' . addcslashes($search, '%_\\') . '%';
@@ -29,7 +29,7 @@ function page_list(string $search, string $filter): array
     if ($filter === 'draft') $sql .= ' AND draft IS NOT NULL';
     if ($filter === 'noindex') $sql .= ' AND noindex = 1';
     if ($filter === 'long') $sql .= ' AND (CHAR_LENGTH(seo_title) > 60 OR CHAR_LENGTH(meta_desc) > 160)';
-    $q = db()->prepare($sql . ' ORDER BY path');
+    $q = db()->prepare($sql . ' ORDER BY COALESCE(url_path, path)');
     $q->execute($args);
     return $q->fetchAll();
 }
@@ -78,7 +78,7 @@ function page_publish(array $page, array $d, ?array $body = null): void
         ->execute([$page['id'], json_encode($old, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]);
     $set = implode(', ', array_map(fn($f) => "$f = ?", array_keys(PAGE_FIELDS)));
     $values = array_map(fn($f) => $d[$f], array_keys(PAGE_FIELDS));
-    $pdo->prepare("UPDATE pages SET $set, draft = NULL, status = 'published', updated_at = NOW() WHERE id = ?")
+    $pdo->prepare("UPDATE pages SET $set, draft = NULL, publish_at = NULL, status = 'published', updated_at = NOW() WHERE id = ?")
         ->execute([...$values, $page['id']]);
     if ($body !== null) {
         $pdo->prepare('UPDATE pages SET body = ? WHERE id = ?')->execute([json_encode($body, JSON_UNESCAPED_UNICODE), $page['id']]);
@@ -91,13 +91,19 @@ function page_publish(array $page, array $d, ?array $body = null): void
 function published_write(): void
 {
     $all = [];
-    foreach (db()->query('SELECT path, body, ' . implode(', ', array_keys(PAGE_FIELDS)) . " FROM pages WHERE status = 'published'") as $row) {
+    $urls = [];
+    foreach (db()->query('SELECT path, url_path, body, ' . implode(', ', array_keys(PAGE_FIELDS)) . " FROM pages WHERE status = 'published'") as $row) {
         $path = $row['path'];
-        unset($row['path']);
+        if ($row['url_path'] !== null) $urls[$path] = $row['url_path'];
+        unset($row['path'], $row['url_path']);
         if ($row['body'] !== null) $row['body'] = json_decode($row['body'], true);
         else unset($row['body']);
         $all[$path] = $row;
     }
+    if ($urls) $all['_urls'] = $urls;
+    foreach (db()->query('SELECT from_path, to_path, code FROM redirects') as $x) $all['_redirects'][$x['from_path']] = [$x['to_path'], (int) $x['code']];
+    $next = db()->query('SELECT MIN(publish_at) FROM pages')->fetchColumn();
+    if ($next !== null) $all['_next'] = (int) $next;
     $file = ROOT_PATH . PUBLISHED_FILE;
     $tmp = $file . '.tmp';
     if (file_put_contents($tmp, json_encode($all, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX) === false || !rename($tmp, $file)) {

@@ -29,7 +29,7 @@
 
   const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
   const preview = () => {
-    form.querySelector('.g-url').textContent = location.origin + form.querySelector('fieldset input[readonly]').value;
+    form.querySelector('.g-url').textContent = location.origin + form.querySelector('[data-address]').value;
     form.querySelector('.g-title').textContent = cut(form.elements.seo_title.value, 60);
     form.querySelector('.g-desc').textContent = cut(form.elements.meta_desc.value, 160);
   };
@@ -104,4 +104,31 @@ document.querySelectorAll('.sections [data-show]').forEach((box) => box.addEvent
   });
   bar.querySelector('[data-table]').addEventListener('click', () => run('insertHTML',
     '<table><thead><tr><th>Heading</th><th>Heading</th></tr></thead><tbody><tr><td>Text</td><td>Text</td></tr><tr><td>Text</td><td>Text</td></tr></tbody></table><p><br></p>'));
+})();
+
+/* Preview widths, confirmations and autosave. */
+document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelector('.preview').className = 'preview ' + b.dataset.size;
+}));
+document.querySelectorAll('[data-confirm]').forEach((b) => b.addEventListener('click', (e) => {
+  if (!confirm(b.dataset.confirm)) e.preventDefault();
+}));
+(() => {
+  const form = document.getElementById('editor');
+  const status = form && form.querySelector('.saved');
+  if (!status) return;
+  let changed = false, busy = false;
+  form.addEventListener('input', (e) => { if (!['address', 'publish_at', 'target'].includes(e.target.name)) changed = true; });
+  setInterval(async () => {
+    if (!changed || busy) return;
+    changed = false; busy = true;
+    const data = new FormData(form);
+    data.set('action', 'autosave');
+    try {
+      const res = await fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin', redirect: 'manual' });
+      if (res.status !== 204) throw new Error();
+      status.textContent = 'Draft autosaved ' + new Date().toLocaleTimeString();
+    } catch (_) { changed = true; status.textContent = 'Autosave failed. Press Save draft.'; }
+    busy = false;
+  }, 20000);
 })();

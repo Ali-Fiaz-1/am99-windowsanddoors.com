@@ -17,6 +17,8 @@ mpp\mysql\bin\mysqld.exe --no-defaults --basedir=C:/xampp/mysql --datadir=D:/AM9
 Deploying: also exclude the local storage/sessions folder; upload tools/set-admin.php beside public_html (not inside it).
 Open questions to the user: are testimonials and counters real; keep/nofollow Pexdel link; enquiry notification email.
 
+**Phase 2 complete locally (2026-12-08):** address changes with 301 (children move too; redirects point at the page, so no chains), create/duplicate/trash/restore for dashboard-made pages (410 or redirect), preview (storage/preview, 15 min), autosave, scheduling (published on the first visit after the time; Asia/Karachi). Deploy: also exclude local storage/preview and storage/backups. This supersedes the "still to do in Phase 2" notes above. Next: Phase 3, only when the user says so.
+
 ## 0a. Speed & cleanup pass (2026-12-06) — newest, read before §0
 
 Goal: faster loading and a leaner project **with no visual or animation change** (client-approved design). Verified by diffing the rendered HTML of all 30 pages before/after: only the home hero markup changed, as listed below.

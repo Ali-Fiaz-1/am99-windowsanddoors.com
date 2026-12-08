@@ -22,6 +22,17 @@ if (preg_match('#^' . preg_quote(BASE_URL, '#') . '/admin(/|$)#', $adminPath)) {
     exit;
 }
 
+// A scheduled page is due: publish it now (the only time a public visit touches the database).
+if ((published_all()['_next'] ?? PHP_INT_MAX) <= time()) {
+    try {
+        foreach (['db', 'pages', 'sections', 'richtext', 'manage'] as $part) require __DIR__ . "/app/$part.php";
+        run_scheduled();
+        published_all(true);
+    } catch (Throwable $e) {
+        error_log('[AM99 schedule] ' . $e->getMessage());
+    }
+}
+
 require __DIR__ . '/includes/content.php';
 
 $ROUTE = route_resolve();

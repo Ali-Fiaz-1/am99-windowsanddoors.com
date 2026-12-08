@@ -11,6 +11,7 @@ require __DIR__ . '/auth.php';
 require __DIR__ . '/pages.php';
 require __DIR__ . '/sections.php';
 require __DIR__ . '/richtext.php';
+require __DIR__ . '/manage.php';
 
 /** slug => [menu label, phase that builds it] */
 const ADMIN_MENU = [
@@ -38,7 +39,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 function admin_redirect(string $to = ''): never
 {
@@ -88,9 +89,20 @@ try {
     }
 
     if ($page === 'pages') {
+        $error = null;
+        if ($post) {
+            $str = fn($k) => is_string($_POST[$k] ?? null) ? $_POST[$k] : '';
+            $result = custom_create($str('name'), $str('address'));
+            if (is_int($result)) { log_activity('page created', $str('name')); admin_redirect("pages/$result?done=created"); }
+            $error = $result;
+        }
         $search = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 100) : '';
         $filter = is_string($_GET['show'] ?? null) ? $_GET['show'] : '';
-        admin_view('pages', ['page' => $page, 'title' => 'Pages', 'user' => $user, 'search' => $search, 'filter' => $filter, 'list' => page_list($search, $filter)]);
+        admin_view('pages', ['page' => $page, 'title' => 'Pages', 'user' => $user, 'search' => $search, 'filter' => $filter, 'error' => $error, 'list' => page_list($search, $filter)]);
+        exit;
+    }
+    if (preg_match('#^pages/(\d{1,9})/preview$#', $page, $m) && ($record = page_find((int) $m[1]))) {
+        admin_view('preview', ['page' => 'pages', 'title' => 'Preview', 'user' => $user, 'record' => $record, 'src' => preview_make($record)]);
         exit;
     }
     if (preg_match('#^pages/(\d{1,9})$#', $page, $m) && ($record = page_find((int) $m[1]))) {

@@ -38,10 +38,12 @@ $get = function (string $url): string {
 $text = fn(string $html) => trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 
 preg_match_all('#<loc>(.*?)</loc>#', $get("$base/sitemap.xml"), $m);
+$moved = $pdo->query('SELECT url_path FROM pages WHERE url_path IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN);
 $add = $pdo->prepare('INSERT IGNORE INTO pages (path, type, h1, seo_title, meta_desc) VALUES (?, ?, ?, ?, ?)');
 $added = 0;
 foreach ($m[1] as $loc) {
     $path = ltrim((string) parse_url(html_entity_decode($loc), PHP_URL_PATH), '/');
+    if (in_array($path, $moved, true)) continue;
     $html = $get("$base/$path");
     if (!preg_match('#<title>(.*?)</title>#s', $html, $t) || !preg_match('#<meta name="description" content="(.*?)">#s', $html, $d)
         || !preg_match('#<h1\b[^>]*>(.*?)</h1>#s', $html, $h)) { fwrite(STDERR, "Missing title, description or H1: /$path\n"); exit(1); }

@@ -1,8 +1,8 @@
 <?php defined('ROOT_PATH') or exit;
-$html = ($body['html'] ?? '') ?: post_default($record['path']);
+$html = ($body['html'] ?? '') ?: ($record['type'] === 'post' ? post_default($record['path']) : '');
 $links = db()->query("SELECT path, h1 FROM pages WHERE status = 'published' ORDER BY path")->fetchAll();
 ?>
-<p class="note">Article text. Headings 2 build the “In this article” list.</p>
+<p class="note">Page text. On blog posts, Heading 2 builds the “In this article” list.</p>
 <div class="rt-bar" hidden>
   <select data-block aria-label="Text style"><option value="">Style…</option><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option><option value="h5">Heading 5</option><option value="h6">Heading 6</option><option value="blockquote">Quote</option></select>
   <button type="button" class="quiet" data-cmd="bold"><b>B</b></button>

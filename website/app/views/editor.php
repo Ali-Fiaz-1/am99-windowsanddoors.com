@@ -13,9 +13,9 @@ $check = function (string $name, string $label) use ($data) {
     echo '<label class="check"><input type="checkbox" name="' . $name . '" value="1"' . ($data[$name] ? ' checked' : '') . '> ' . e($label) . '</label>';
 };
 ?>
-    <p><a href="<?= e(url('admin/pages')) ?>">← All pages</a> · <a href="<?= e(url($record['path'])) ?>" target="_blank" rel="noopener">Open on the website</a><?= $hasDraft ? ' · <strong>You are editing an unpublished draft</strong>' : '' ?></p>
+    <p><a href="<?= e(url('admin/pages')) ?>">← All pages</a> · <?php if ($record['status'] === 'published'): ?><a href="<?= e(url($record['path'])) ?>" target="_blank" rel="noopener">Open on the website</a><?php else: ?>Not on the website<?php endif; ?><?= $hasDraft ? ' · <strong>You are editing an unpublished draft</strong>' : '' ?></p>
     <?php if ($done): ?><p class="ok" role="status"><?= e($done) ?></p><?php endif; ?>
-    <?php if ($problems): ?><div class="error" role="alert">Not published. <?= e(implode(' ', $problems)) ?></div><?php endif; ?>
+    <?php if ($problems): ?><div class="error" role="alert"><?= e(implode(' ', $problems)) ?></div><?php endif; ?>
 
     <form method="post" action="<?= e(url('admin/pages/' . $record['id'])) ?>" id="editor" class="editor">
       <input type="hidden" name="csrf" value="<?= e(admin_csrf()) ?>">
@@ -23,14 +23,18 @@ $check = function (string $name, string $label) use ($data) {
 
       <fieldset data-tab="Content">
         <?php $field('h1', 'H1 (main heading)') ?>
-        <?php if ($isPost): require __DIR__ . '/rich-editor.php'; elseif ($kind !== null): require __DIR__ . '/text-sections.php'; elseif ($body !== null): require __DIR__ . '/service-sections.php'; else: ?>
+        <?php if ($isCustom): require __DIR__ . '/custom-fields.php'; elseif ($isPost): require __DIR__ . '/rich-editor.php'; elseif ($kind !== null): require __DIR__ . '/text-sections.php'; elseif ($body !== null): require __DIR__ . '/service-sections.php'; else: ?>
           <p class="note">Section editing for this kind of page is not built yet.</p>
         <?php endif; ?>
       </fieldset>
 
       <fieldset data-tab="URL &amp; Parent">
-        <label>Address<input type="text" value="/<?= e($record['path']) ?>" readonly></label>
-        <p class="note">Changing an address (with an automatic 301 redirect) is the next part of Phase 2.</p>
+        <label>Current address<input type="text" value="/<?= e(address_of($record)) ?>" readonly data-address></label>
+        <?php if ($record['path'] !== '' && $record['status'] !== 'trash'): ?>
+          <label>New address (the part after the domain, including the parent)<input type="text" name="address" value="<?= e(address_of($record)) ?>" maxlength="180"></label>
+          <p class="note">Takes effect at once. The old address redirects (301) to the new one, and pages beneath it move too. Changing addresses can affect search rankings.</p>
+          <div><button type="submit" name="action" value="address" data-confirm="Change the address now?">Change address</button></div>
+        <?php else: ?><p class="note">This address cannot be changed.</p><?php endif; ?>
       </fieldset>
 
       <fieldset data-tab="SEO">
@@ -51,12 +55,41 @@ $check = function (string $name, string $label) use ($data) {
         <p class="note">Custom JSON-LD and head code come in a later part.</p>
       </fieldset>
 
+      <?php $own = page_is_own($record); ?>
       <div class="actions">
-        <button type="submit" name="action" value="draft">Save draft</button>
-        <button type="submit" name="action" value="publish" class="primary">Publish</button>
-        <?php if ($isNew && $record['status'] === 'published'): ?><button type="submit" name="action" value="unpublish" class="quiet">Unpublish</button><?php endif; ?>
-        <?php if ($record['draft'] !== null): ?><button type="submit" name="action" value="discard" class="quiet">Discard draft</button><?php endif; ?>
+        <?php if ($record['status'] === 'trash'): ?>
+          <button type="submit" name="action" value="untrash">Restore from trash</button>
+        <?php else: ?>
+          <button type="submit" name="action" value="draft">Save draft</button>
+          <button type="submit" name="action" value="preview">Preview</button>
+          <button type="submit" name="action" value="publish" class="primary">Publish</button>
+          <?php if (($isNew || $isCustom) && $record['status'] === 'published'): ?><button type="submit" name="action" value="unpublish" class="quiet">Unpublish</button><?php endif; ?>
+          <?php if ($record['draft'] !== null): ?><button type="submit" name="action" value="discard" class="quiet">Discard draft</button><?php endif; ?>
+          <?php if ($own): ?><button type="submit" name="action" value="duplicate" class="quiet">Duplicate</button><?php endif; ?>
+          <span class="saved" role="status"></span>
+        <?php endif; ?>
       </div>
+      <?php if ($record['status'] !== 'trash'): ?>
+        <div class="bar">
+          <?php if ($record['publish_at']): ?>
+            <span>Scheduled for <?= e((new DateTime('@' . $record['publish_at']))->setTimezone(new DateTimeZone('Asia/Karachi'))->format('j M Y, H:i')) ?> (Lahore time)</span>
+            <button type="submit" name="action" value="unschedule" class="quiet">Cancel schedule</button>
+          <?php else: ?>
+            <input type="datetime-local" name="publish_at" aria-label="Publish at (Lahore time)">
+            <button type="submit" name="action" value="schedule" class="quiet">Schedule (Lahore time)</button>
+          <?php endif; ?>
+        </div>
+        <?php if ($own): ?>
+          <div class="bar">
+            <select name="target" aria-label="After deleting, visitors go to">
+              <option value="">After deleting…</option>
+              <option value="410">Show “Gone” (410)</option>
+              <?php foreach ($targets as $t): if ($t['path'] === $record['path']) continue; ?><option value="<?= e($t['path'] ?: 'home') ?>">Redirect to: <?= e($t['h1']) ?></option><?php endforeach; ?>
+            </select>
+            <button type="submit" name="action" value="trash" class="quiet" data-confirm="Move this page to the trash?">Move to trash</button>
+          </div>
+        <?php endif; ?>
+      <?php endif; ?>
     </form>
 
     <h2>Earlier versions</h2>

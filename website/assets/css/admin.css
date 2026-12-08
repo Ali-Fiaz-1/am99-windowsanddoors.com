@@ -77,3 +77,9 @@ td:nth-child(2) { overflow-wrap: anywhere; white-space: normal; }
 .rt th, .rt td { border: 1px solid #c9c3b8; white-space: normal; }
 .rt blockquote { border-left: 3px solid #94732B; margin-left: 0; padding-left: 14px; }
 [hidden] { display: none !important; }
+.new { max-width: 760px; margin-bottom: 14px; background: #fff; }
+.new form { margin-top: 8px; padding-bottom: 14px; }
+.saved { align-self: center; color: #46535E; }
+.preview { display: block; height: 75vh; border: 1px solid #c9c3b8; border-radius: 12px; background: #fff; }
+.preview.wide { width: 100%; }
+.preview.phone { width: 440px; max-width: 100%; }

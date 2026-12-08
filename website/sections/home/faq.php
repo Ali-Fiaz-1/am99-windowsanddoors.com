@@ -9,8 +9,8 @@
     <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
-          <h2 class="text-h2 font-light text-balance" data-split>Answers to Common Questions</h2>
-          <p class="mt-6 text-ink/65" data-reveal>Planning new windows or doors? Here are the questions we hear most often. Still unsure? Our team is one call away.</p>
+          <h2 class="text-h2 font-light text-balance" data-split><?= e(tx('faq_h2')) ?></h2>
+          <p class="mt-6 text-ink/65" data-reveal><?= e(tx('faq_p')) ?></p>
           <div class="mt-8 flex flex-wrap gap-3" data-reveal>
             <a href="<?= e($SITE['phone_href']) ?>" class="btn btn-ink"><span><?= icon('phone', 'h-4 w-4') ?></span><span><?= e($SITE['phone']) ?></span></a>
             <a href="<?= e(url('faqs/')) ?>" class="btn btn-ghost-dark"><span>View All FAQs</span></a>

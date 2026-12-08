@@ -4,6 +4,15 @@ $page_title = $page_title ?? $SITE['name'];
 $page_desc  = $page_desc ?? 'Custom glass, aluminium and uPVC windows, doors and architectural installations for homes and businesses in Lahore.';
 $canonical  = (isset($_SERVER['HTTP_HOST']) ? ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] : '') . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 $og_image   = asset('img/hero-1.webp');
+$pub        = published_page();
+$page_title = ($pub['seo_title'] ?? '') ?: $page_title;
+$page_desc  = ($pub['meta_desc'] ?? '') ?: $page_desc;
+$canonical  = ($pub['canonical'] ?? '') ?: $canonical;
+$og_title   = ($pub['og_title'] ?? '') ?: $page_title;
+$og_desc    = ($pub['og_desc'] ?? '') ?: $page_desc;
+$share      = ($pub['og_image'] ?? '') ?: $og_image;
+$robots     = [!empty($pub['noindex']) ? 'noindex' : '', !empty($pub['nofollow']) ? 'nofollow' : ''];
+$robots     = implode(', ', array_filter($robots));
 ?>
 <!doctype html>
 <html lang="en-PK" class="no-js">
@@ -13,11 +22,14 @@ $og_image   = asset('img/hero-1.webp');
 <title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_desc) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php if ($robots !== ''): ?>
+<meta name="robots" content="<?= e($robots) ?>">
+<?php endif; ?>
 <meta name="theme-color" content="#14181C">
 <meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($page_title) ?>">
-<meta property="og:description" content="<?= e($page_desc) ?>">
-<meta property="og:image" content="<?= e($og_image) ?>">
+<meta property="og:title" content="<?= e($og_title) ?>">
+<meta property="og:description" content="<?= e($og_desc) ?>">
+<meta property="og:image" content="<?= e($share) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('img/favicon-32.png')) ?>">
 <link rel="apple-touch-icon" href="<?= e(asset('img/apple-touch-icon.png')) ?>">

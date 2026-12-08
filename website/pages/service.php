@@ -21,11 +21,16 @@ $overview = $C['overview'];
 require ROOT_PATH . '/includes/header.php';
 
 $hero = [
-    'title' => $C['title'], 'intro' => $C['intro'], 'image' => 'svc-' . $slug . '-banner', 'mark' => $mark,
+    'title' => $C['title'], 'intro' => $C['intro'], 'image' => svc_img($slug, 'banner'), 'mark' => $mark,
     'eyebrow' => $CAT['title'],
     'crumbs' => [['Home', ''], ['Services', 'services/'], [$CAT['menu'], $CAT['url']], [$S['label'], null]],
 ];
 require ROOT_PATH . '/partials/page-hero.php';
+
+// Each section is captured, then printed in the order (and visibility) set in the dashboard.
+$layout = published_services()[$slug]['body'] ?? [];
+$SEC = [];
+ob_start();
 ?>
 
 <!-- Overview -->
@@ -42,7 +47,7 @@ require ROOT_PATH . '/partials/page-hero.php';
           <figure class="relative">
             <div class="relative aspect-[4/5]" data-clip>
               <div class="arch absolute inset-0 overflow-hidden bg-paper-3">
-                <?= media('svc-' . $slug . '-feature', ['class' => 'h-[112%] w-full object-cover', 'sizes' => '(min-width:1024px) 40vw, 100vw', 'attrs' => 'data-parallax="-8"']) ?>
+                <?= media(svc_img($slug, 'feature'), ['class' => 'h-[112%] w-full object-cover', 'sizes' => '(min-width:1024px) 40vw, 100vw', 'attrs' => 'data-parallax="-8"']) ?>
                 <span class="glass-sheen"></span>
               </div>
               <span class="arch arch-line"></span>
@@ -92,14 +97,22 @@ require ROOT_PATH . '/partials/page-hero.php';
 </section>
 
 <?php
+$SEC['overview'] = ob_get_clean();
+ob_start();
 $why = ['label' => 'Why AM99', 'index' => $S['label'], 'title' => $C['why']['h2'], 'items' => $C['why']['items']];
-require ROOT_PATH . '/partials/why.php';
+if ($why['items']) require ROOT_PATH . '/partials/why.php';
+$SEC['why'] = ob_get_clean();
+ob_start();
 
 if ($slug === "upvc-doors-and-windows") { require ROOT_PATH . "/partials/brands.php"; }
 if (in_array($slug, ["aluminium-doors-and-windows", "main-entrance-doors"], true)) { require ROOT_PATH . "/sections/home/hardware.php"; }
 
+$SEC['partners'] = ob_get_clean();
+ob_start();
 $proc = ['title' => $procTitle, 'intro' => $C['process']['intro'], 'steps' => $C['process']['steps'], 'index' => '4 steps'];
-require ROOT_PATH . '/partials/process.php';
+if ($proc['steps']) require ROOT_PATH . '/partials/process.php';
+$SEC['process'] = ob_get_clean();
+ob_start();
 ?>
 
 <!-- More from this category + related -->
@@ -126,7 +139,7 @@ require ROOT_PATH . '/partials/process.php';
         <div class="mt-8 grid gap-3 md:grid-cols-3">
           <?php foreach ($related as $r): ?>
             <a href="<?= e(url($r['url'])) ?>" class="card-3d group flex items-center gap-4 rounded-[1.25rem] bg-white/70 p-3 pr-5 transition-colors hover:bg-white">
-              <span class="h-16 w-16 shrink-0 overflow-hidden rounded-xl"><?= media('svc-' . $r['slug'] . '-feature', ['class' => 'h-full w-full object-cover transition-transform duration-700 group-hover:scale-110', 'sizes' => '64px']) ?></span>
+              <span class="h-16 w-16 shrink-0 overflow-hidden rounded-xl"><?= media(svc_img($r['slug'], 'feature'), ['class' => 'h-full w-full object-cover transition-transform duration-700 group-hover:scale-110', 'sizes' => '64px']) ?></span>
               <span class="min-w-0 flex-1">
                 <span class="block font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink/50"><?= e($SERVICES[$r['cat']]['title']) ?></span>
                 <span class="mt-1 block font-medium leading-snug"><?= e($r['label']) ?></span>
@@ -141,15 +154,26 @@ require ROOT_PATH . '/partials/process.php';
 </section>
 
 <?php
-$faq = ['title' => 'Answers to Common Questions', 'items' => array_map(fn($f) => [$f['q'], $f['a']], $C['faq']['items']), 'image' => 'svc-' . $slug . '-banner', 'index' => $S['label']];
-require ROOT_PATH . '/partials/faq.php';
+$SEC['more'] = ob_get_clean();
+ob_start();
+$faq = ['title' => 'Answers to Common Questions', 'items' => array_map(fn($f) => [$f['q'], $f['a']], $C['faq']['items']), 'image' => svc_img($slug, 'banner'), 'index' => $S['label']];
+if ($faq['items']) require ROOT_PATH . '/partials/faq.php';
+$SEC['faq'] = ob_get_clean();
+ob_start();
 
 if ($C['cta']['h2']) {
-    $cta = ['title' => $C['cta']['h2'], 'paras' => $C['cta']['paras'], 'image' => 'svc-' . $slug . '-banner'];
+    $cta = ['title' => $C['cta']['h2'], 'paras' => $C['cta']['paras'], 'image' => svc_img($slug, 'banner')];
     require ROOT_PATH . '/partials/cta-band.php';
 }
 
+$SEC['cta'] = ob_get_clean();
+ob_start();
 $quote = ['title' => 'Request a Free Quote', 'intro' => 'Tell us about your ' . strtolower($S['label']) . ' project and our team will call you back to discuss measurements, options and pricing.', 'service' => $S['label'], 'index' => 'Contact', 'source' => $slug];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+
+foreach ($layout['order'] ?? array_keys($SEC) as $key) {
+    if (!in_array($key, $layout['hidden'] ?? [], true)) echo $SEC[$key] ?? '';
+}
 
 require ROOT_PATH . '/includes/footer.php';

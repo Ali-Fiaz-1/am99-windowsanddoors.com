@@ -14,6 +14,14 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 require __DIR__ . '/includes/config.php';
+
+// The dashboard has its own login, headers and views; it never touches the public routing below.
+$adminPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if (preg_match('#^' . preg_quote(BASE_URL, '#') . '/admin(/|$)#', $adminPath)) {
+    require __DIR__ . '/app/admin.php';
+    exit;
+}
+
 require __DIR__ . '/includes/content.php';
 
 $ROUTE = route_resolve();

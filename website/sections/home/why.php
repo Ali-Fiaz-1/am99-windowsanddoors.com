@@ -10,8 +10,8 @@
     <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-10">
       <!-- Left: heading + video -->
       <div class="lg:col-span-5">
-        <h2 class="text-h2 font-light text-balance" data-split>Thoughtful Design. Quality Workmanship. Professional Installation.</h2>
-        <p class="mt-7 max-w-md text-white/65" data-reveal>Choosing the right glass and window company matters. AM99 focuses on practical solutions, careful execution, and dependable project assistance to help bring your ideas to life.</p>
+        <h2 class="text-h2 font-light text-balance" data-split><?= e(tx('why_h2')) ?></h2>
+        <p class="mt-7 max-w-md text-white/65" data-reveal><?= e(tx('why_p')) ?></p>
 
         <figure class="card-3d relative mt-12 max-w-sm overflow-hidden rounded-[1.25rem] border border-white/10" data-clip>
           <video class="aspect-[9/14] w-full object-cover" muted loop playsinline preload="none"

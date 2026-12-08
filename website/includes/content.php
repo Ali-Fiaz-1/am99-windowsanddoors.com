@@ -9,6 +9,11 @@ defined("ROOT_PATH") or exit;
 $CONTENT = json_decode((string) file_get_contents(ROOT_PATH . '/content/pages.json'), true) ?: [];
 $MEDIA   = json_decode((string) file_get_contents(ROOT_PATH . '/content/media.json'), true) ?: [];
 
+// Sections edited in the dashboard replace the built-in text everywhere it is used (page, cards, grids).
+foreach (published_services() as $slug => $s) {
+    $CONTENT['services'][$slug] = array_replace($CONTENT['services'][$slug] ?? ['title' => $s['h1']], $s['body']['content'] ?? []);
+}
+
 /** Flat index of every service: slug => [cat, label, url]. */
 function service_index(): array
 {
@@ -51,7 +56,7 @@ function loader_image(bool $full = false): string
     global $ROUTE, $POSTS;
     $p = $ROUTE['params'] ?? [];
     $name = match ($ROUTE['page'] ?? 'home') {
-        'service'  => 'svc-' . $p['slug'] . '-banner',
+        'service'  => svc_img($p['slug'], 'banner'),
         'category' => 'cat-' . $p['cat'] . '-banner',
         'about'    => 'page-about-banner',
         'services' => 'page-services-banner', 'faqs' => 'page-faqs-banner',

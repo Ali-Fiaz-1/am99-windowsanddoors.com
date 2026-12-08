@@ -21,3 +21,6 @@ google-reviews.json
 .claude/settings.local.json
 website/storage/*
 !website/storage/.htaccess
+
+# Local development database (separate from XAMPP)
+/_localdb/

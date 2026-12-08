@@ -7,8 +7,14 @@ $GREVIEWS     = google_reviews(); // null until the Google API key + Place ID ar
 
 require ROOT_PATH . '/includes/header.php';
 
+$SEC = [];
 foreach (['hero', 'about', 'ticker', 'services', 'why', 'brands', 'process', 'stats', 'projects', 'reviews', 'faq', 'insights', 'contact'] as $section) {
+    ob_start();
     require ROOT_PATH . '/sections/home/' . $section . '.php';
+    $SEC[$section] = ob_get_clean();
 }
+echo $SEC['hero'];
+unset($SEC['hero']);
+print_sections($SEC);
 
 require ROOT_PATH . '/includes/footer.php';

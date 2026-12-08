@@ -4,7 +4,7 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Block private folders
-  RewriteRule ^(includes|sections|partials|pages|content|database|storage|src|node_modules)(/|$) - [R=404,L]
+  RewriteRule ^(includes|sections|partials|app|pages|content|database|storage|src|node_modules)(/|$) - [R=404,L]
   # Everything that isn't a real file goes to the front controller
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^ index.php [L,QSA]

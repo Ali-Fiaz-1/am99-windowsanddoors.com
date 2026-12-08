@@ -24,16 +24,18 @@ $page_desc  = mb_strimwidth($intro, 0, 158, '…');
 $body_class = 'page-category';
 require ROOT_PATH . '/includes/header.php';
 
-$hero = ['title' => $title, 'intro' => $intro, 'image' => 'cat-' . $key . '-banner', 'mark' => $CAT['menu'] === 'Windows and Doors' ? 'Windows' : strtok($CAT['menu'], ' '),
+$hero = ['title' => $title, 'intro' => tx('lead'), 'image' => 'cat-' . $key . '-banner', 'mark' => $CAT['menu'] === 'Windows and Doors' ? 'Windows' : strtok($CAT['menu'], ' '),
     'eyebrow' => count($CAT['items']) . ' specialist services',
     'crumbs' => [['Home', ''], ['Services', 'services/'], [$CAT['menu'], null]]];
 require ROOT_PATH . '/partials/page-hero.php';
+$SEC = [];
+ob_start();
 ?>
 
 <!-- Service index -->
 <section class="relative bg-paper py-24 md:py-32">
   <div class="container">
-    <?php $sh = ['label' => $CAT['title'], 'index' => str_pad((string) count($CAT['items']), 2, '0', STR_PAD_LEFT) . ' services', 'title' => $listTitle, 'intro' => $listIntro ?: $group['intro']]; require ROOT_PATH . '/partials/section-head.php'; ?>
+    <?php $sh = ['label' => $CAT['title'], 'index' => str_pad((string) count($CAT['items']), 2, '0', STR_PAD_LEFT) . ' services', 'title' => tx('list_h2'), 'intro' => tx('list_p')]; require ROOT_PATH . '/partials/section-head.php'; ?>
 
     <!-- Quick jump chips -->
     <div class="no-scrollbar -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" data-reveal>
@@ -52,16 +54,28 @@ require ROOT_PATH . '/partials/page-hero.php';
 </section>
 
 <?php
-$why = ['title' => 'Thoughtful Design. Quality Workmanship. Professional Installation.', 'intro' => 'Choosing the right glass and window company matters. AM99 focuses on practical solutions, careful execution, and dependable project assistance to help bring your ideas to life.',
+$SEC['list'] = ob_get_clean();
+ob_start();
+$why = ['title' => tx('why_h2'), 'intro' => tx('why_p'),
     'items' => array_map(fn($w) => ['t' => $w[1], 'd' => $w[2], 'icon' => $w[0]], $WHY), 'index' => 'The AM99 difference'];
 require ROOT_PATH . '/partials/why.php';
+$SEC['why'] = ob_get_clean();
 
+ob_start();
+$proc['title'] = tx('process_h2');
+$proc['intro'] = tx('process_p');
 require ROOT_PATH . '/partials/process.php';
+$SEC['process'] = ob_get_clean();
+ob_start();
 
-$explore = ['title' => 'Explore Our Other Services'];
+$explore = ['title' => tx('explore_h2')];
 require ROOT_PATH . '/partials/explore.php';
+$SEC['explore'] = ob_get_clean();
+ob_start();
 
 $quote = ['intro' => 'Share a few details about your ' . strtolower($CAT['title']) . ' project and our team will call you back.', 'index' => 'Contact', 'source' => $key];
 require ROOT_PATH . '/sections/home/contact.php';
+$SEC['quote'] = ob_get_clean();
+print_sections($SEC);
 
 require ROOT_PATH . '/includes/footer.php';

@@ -8,7 +8,7 @@ $lg = ($card['size'] ?? 'md') === 'lg';
 ?>
 <a href="<?= e(url($s['url'])) ?>" class="svc-tile group" data-reveal>
   <div class="card-3d relative overflow-hidden rounded-[1.25rem] <?= $lg ? 'aspect-[4/5]' : 'aspect-[4/3]' ?>">
-    <?= media('svc-' . $card['slug'] . '-feature', ['class' => 'svc-tile-img h-full w-full object-cover', 'sizes' => '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw']) ?>
+    <?= media(svc_img($card['slug'], 'feature'), ['class' => 'svc-tile-img h-full w-full object-cover', 'sizes' => '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw']) ?>
     <span class="glass-sheen opacity-70"></span>
     <div class="absolute inset-x-3 top-3 flex items-center justify-between">
       <span class="liquid-chip"><?= e($card['cat_label'] ?? $GLOBALS['SERVICES'][$s['cat']]['title']) ?></span>

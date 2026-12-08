@@ -7,9 +7,9 @@
     </div>
 
     <div class="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12">
-      <h2 class="text-h2 font-light text-balance lg:col-span-7" data-split>Complete Glass, Windows &amp; Door Solutions in Lahore</h2>
+      <h2 class="text-h2 font-light text-balance lg:col-span-7" data-split><?= e(tx('services_h2')) ?></h2>
       <div class="flex flex-col justify-end gap-7 lg:col-span-4 lg:col-start-9">
-        <p class="text-ink/70" data-reveal>Whether you're upgrading your home, designing a modern office, or planning a commercial project, AM99 offers a range of glass, window, door, and architectural installation solutions.</p>
+        <p class="text-ink/70" data-reveal><?= e(tx('services_p')) ?></p>
         <a href="<?= e(url('services/')) ?>" class="btn btn-ink self-start" data-reveal><span>View All Services</span><span class="arrow">→</span></a>
       </div>
     </div>

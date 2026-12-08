@@ -32,7 +32,7 @@ $slides = [
     <div class="flex flex-wrap items-center justify-between gap-3" data-hero-fade>
       <span class="glass-pill">
         <span class="relative flex h-2 w-2"><span class="absolute inset-0 animate-ping rounded-full bg-gold opacity-60"></span><span class="relative h-2 w-2 rounded-full bg-gold"></span></span>
-        <span class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/85">Lahore's glass, window &amp; door specialists</span>
+        <span class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/85"><?= e(tx('badge')) ?></span>
       </span>
       <?php if ($GREVIEWS && $GREVIEWS['count'] > 0): ?>
         <a href="<?= e($GREVIEWS['maps_url']) ?>" target="_blank" rel="noopener" class="glass-pill hidden hover:bg-white/15 md:inline-flex">
@@ -47,10 +47,10 @@ $slides = [
     <div class="mt-auto grid items-end gap-8 pt-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-8">
         <h1 class="text-display font-light text-balance" data-hero-title>
-          <?= split_words('Glass, Windows & Door Solutions in Lahore') ?>
+          <?= split_words((published_page()['h1'] ?? '') ?: 'Glass, Windows & Door Solutions in Lahore') ?>
         </h1>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:mt-7 md:text-lg" data-hero-fade>
-          Transform your residential or commercial space with custom glass installations, aluminium and uPVC windows, doors, and architectural solutions designed around your needs.
+          <?= e(tx('lead')) ?>
         </p>
         <div class="mt-7 flex flex-wrap gap-3 md:mt-9" data-hero-fade>
           <a href="<?= e(url('contact-us/')) ?>" class="btn btn-gold max-sm:flex-1"><span>Get a Free Quote</span><span class="arrow">→</span></a>

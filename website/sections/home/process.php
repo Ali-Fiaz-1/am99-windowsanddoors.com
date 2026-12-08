@@ -7,8 +7,8 @@
     </div>
 
     <div class="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12">
-      <h2 class="text-h2 font-light text-balance lg:col-span-7" data-split>A Clear Process from First Consultation to Final Installation</h2>
-      <p class="self-end text-ink/70 lg:col-span-4 lg:col-start-9" data-reveal>Every successful installation starts with understanding the project. Our four-step process helps ensure that the right specifications, materials, and measurements come together for a well-finished result.</p>
+      <h2 class="text-h2 font-light text-balance lg:col-span-7" data-split><?= e(tx('process_h2')) ?></h2>
+      <p class="self-end text-ink/70 lg:col-span-4 lg:col-start-9" data-reveal><?= e(tx('process_p')) ?></p>
     </div>
 
     <div class="relative mt-20 md:mt-28" data-process>

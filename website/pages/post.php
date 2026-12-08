@@ -61,7 +61,7 @@ $others = array_values(array_filter($POSTS, fn($p) => $p['slug'] !== $post['slug
         <div class="mt-5 grid gap-3">
           <?php foreach ($related as $r): ?>
             <a href="<?= e(url($r['url'])) ?>" class="card-3d group flex items-center gap-4 rounded-[1.1rem] bg-white/70 p-2.5 pr-5 transition-colors hover:bg-white">
-              <span class="h-14 w-14 shrink-0 overflow-hidden rounded-lg"><?= media('svc-' . $r['slug'] . '-feature', ['class' => 'h-full w-full object-cover', 'sizes' => '56px']) ?></span>
+              <span class="h-14 w-14 shrink-0 overflow-hidden rounded-lg"><?= media(svc_img($r['slug'], 'feature'), ['class' => 'h-full w-full object-cover', 'sizes' => '56px']) ?></span>
               <span class="flex-1 font-medium"><?= e($r['label']) ?></span>
               <?= icon('arrow-ur', 'h-4 w-4 text-ink/40 transition-transform group-hover:rotate-45') ?>
             </a>

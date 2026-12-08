@@ -16,8 +16,8 @@ $writeUrl = $GREVIEWS['write_url'] ?? $SITE['map_link'];
 
     <div class="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-6">
-        <h2 class="text-h2 font-light" data-split>What Our Clients Say</h2>
-        <p class="mt-5 max-w-md text-ink/65" data-reveal>Homeowners and businesses across Lahore on working with AM99 — from first measurement to final finish.</p>
+        <h2 class="text-h2 font-light" data-split><?= e(tx('reviews_h2')) ?></h2>
+        <p class="mt-5 max-w-md text-ink/65" data-reveal><?= e(tx('reviews_p')) ?></p>
       </div>
 
       <!-- Google rating summary -->

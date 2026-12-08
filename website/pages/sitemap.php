@@ -11,6 +11,8 @@ foreach ($POSTS as $p) $urls[] = [$p['url'], .5, $p['iso']];
 header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $u) {
+    $p = published_all()[$u[0]] ?? [];
+    if (!empty($p['noindex']) || (isset($p['in_sitemap']) && !$p['in_sitemap'])) continue;
     echo '  <url><loc>' . e($origin . url($u[0])) . '</loc>' . (isset($u[2]) ? '<lastmod>' . e($u[2]) . '</lastmod>' : '') . '<priority>' . number_format($u[1], 1) . '</priority></url>' . "\n";
 }
 echo '</urlset>' . "\n";

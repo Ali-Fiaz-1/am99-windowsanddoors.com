@@ -50,5 +50,8 @@ define('BASE_URL', rtrim((string) $CONFIG['base_url'], '/'));
 define('ROOT_PATH', dirname(__DIR__));
 
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/published.php';
+require_once __DIR__ . '/texts.php';
 require_once __DIR__ . '/data.php';
+published_add_services($SERVICES);
 require_once __DIR__ . '/google_reviews.php';

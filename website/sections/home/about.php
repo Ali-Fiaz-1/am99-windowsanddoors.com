@@ -7,7 +7,7 @@
     </div>
 
     <h2 class="mx-auto mt-14 max-w-5xl text-center text-h2 font-light text-balance md:mt-20" data-fill>
-      <?= fill_words('Bringing Quality Glass and Window Solutions to Every Space — designed, fabricated and installed with care.') ?>
+      <?= fill_words(tx('about_h2')) ?>
     </h2>
 
     <div class="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12 lg:gap-8">
@@ -71,10 +71,10 @@
       <!-- Copy -->
       <div class="flex flex-col lg:col-span-5 lg:col-start-8">
         <p class="lead text-ink/80" data-reveal>
-          AM99 provides glass, aluminium, uPVC window and door solutions, and specialized installations for residential and commercial properties in Lahore. From modern window systems and custom glass features to functional doors and architectural installations, we help turn your requirements into practical, well-finished results.
+          <?= e(tx('about_lead')) ?>
         </p>
         <p class="mt-5 text-ink/65" data-reveal>
-          We focus on understanding each project, selecting suitable materials, taking accurate measurements, and delivering installations that complement the space and its intended use.
+          <?= e(tx('about_p2')) ?>
         </p>
 
         <ul class="mt-10">

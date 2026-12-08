@@ -8,7 +8,7 @@
 
     <div class="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12">
       <div class="lg:col-span-5 lg:col-start-6">
-        <h2 class="text-h2 font-light text-balance" data-split>Recent Window &amp; Door Installations</h2>
+        <h2 class="text-h2 font-light text-balance" data-split><?= e(tx('projects_h2')) ?></h2>
         <div class="mt-8 flex flex-wrap gap-3" data-reveal>
           <a href="<?= e(url('projects/')) ?>" class="btn btn-ink"><span>View All Projects</span><span class="arrow">→</span></a>
           <a href="<?= e(url('contact-us/')) ?>" class="btn btn-ghost-dark"><span>Start Your Project</span></a>
@@ -45,7 +45,7 @@
         <div class="overflow-hidden rounded-[1.25rem]" data-clip>
           <?= img('gallery-residential-entrance', 'Modern residential entrance with a glass door and stone surround', ['class' => 'aspect-[16/11] w-full object-cover object-[50%_35%]', 'sizes' => '(min-width:768px) 58vw, 100vw']) ?>
         </div>
-        <p class="max-w-md text-ink/60 md:ml-auto" data-reveal>Every frame is measured on site and fabricated to size — from single windows to full façades for homes, offices and commercial buildings.</p>
+        <p class="max-w-md text-ink/60 md:ml-auto" data-reveal><?= e(tx('projects_p')) ?></p>
       </div>
     </div>
   </div>

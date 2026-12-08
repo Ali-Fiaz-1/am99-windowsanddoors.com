@@ -6,6 +6,17 @@
 
 ---
 
+## 0b. Admin dashboard (2026-12-08) - newest
+
+Brief: D:\Deepfake Detector\docs\guides-AM99-prompt.md (six phases; report with screenshots after each and WAIT for the user). Plan approved 2026-12-08.
+**Phase 2a done locally (2026-12-08):** pages + revisions tables, Pages list and editor (H1, SEO, social, draft, publish, restore); public site reads storage/published-pages.json (never the DB); tools/import-pages.php <site-url> fills the table (run once after deploy; exclude the local published-pages.json from the zip). **Phase 2b done (2026-12-08):** section edit/reorder/hide for the 16 service pages (app/sections.php) and add-service on the Services screen (new service borrows another service's photos; starts not live). **Phase 2c-1 done (2026-12-08):** text edit + section reorder/hide for home, about and the 3 group pages (includes/texts.php holds the built-in wording; tx() reads published text). **Still to do in Phase 2:** (older list follows) sections for the other 14 pages (home, about, services hub, category pages, projects, blog + posts, contact, FAQs), rich text, create/duplicate/trash, URL change with 301, preview, autosave, schedule. The "16 specialist services" figure on the home hero is still fixed text.
+**Phase 1 done locally, not deployed, not committed:** single-admin login at /admin (code in website/app/, routed by index.php), tables in database/admin.sql, account script tools/set-admin.php.
+Local DB: XAMPP MySQL data is corrupt (do not touch it); this project uses its own data folder D:\AM99\_localdb on port 3399 (website/includes/config.local.php, local only):
+`C:
+mpp\mysql\bin\mysqld.exe --no-defaults --basedir=C:/xampp/mysql --datadir=D:/AM99/_localdb --port=3399 --bind-address=127.0.0.1 --console`
+Deploying: also exclude the local storage/sessions folder; upload tools/set-admin.php beside public_html (not inside it).
+Open questions to the user: are testimonials and counters real; keep/nofollow Pexdel link; enquiry notification email.
+
 ## 0a. Speed & cleanup pass (2026-12-06) — newest, read before §0
 
 Goal: faster loading and a leaner project **with no visual or animation change** (client-approved design). Verified by diffing the rendered HTML of all 30 pages before/after: only the home hero markup changed, as listed below.

@@ -33,7 +33,7 @@ $compact = !empty($hero['compact']);
     <div class="mt-auto grid items-end gap-10 pt-12 lg:grid-cols-12">
       <div class="lg:col-span-8">
         <?php if (!empty($hero['eyebrow'])): ?><span class="label text-gold" data-hero-fade><?= e($hero['eyebrow']) ?></span><?php endif; ?>
-        <h1 class="mt-5 text-[clamp(2.4rem,5.4vw,5.25rem)] font-light leading-[1.02] tracking-[-0.035em] text-balance" data-hero-title><?= split_words($hero['title']) ?></h1>
+        <h1 class="mt-5 text-[clamp(2.4rem,5.4vw,5.25rem)] font-light leading-[1.02] tracking-[-0.035em] text-balance" data-hero-title><?= split_words((published_page()['h1'] ?? '') ?: $hero['title']) ?></h1>
         <?php if (!empty($hero['intro'])): ?>
           <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg" data-hero-fade><?= e($hero['intro']) ?></p>
         <?php endif; ?>

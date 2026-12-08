@@ -63,7 +63,7 @@ $keys = array_keys($SERVICES);
         <?php foreach ($svc['items'] as $i => [$label, $href]): $sl = basename(rtrim($href, '/')); $d = $g['items'][$i]['d'] ?? ''; ?>
           <a href="<?= e(url($href)) ?>" class="<?= $dark ? 'liquid' : 'liquid-light' ?> group flex flex-col overflow-hidden rounded-[1.5rem] p-3" data-reveal>
             <span class="relative block aspect-[16/10] overflow-hidden rounded-[1.1rem]">
-              <?= media('svc-' . $sl . '-feature', ['class' => 'h-full w-full object-cover transition-transform duration-[1.2s] ease-expo group-hover:scale-105', 'sizes' => '(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw']) ?>
+              <?= media(svc_img($sl, 'feature'), ['class' => 'h-full w-full object-cover transition-transform duration-[1.2s] ease-expo group-hover:scale-105', 'sizes' => '(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw']) ?>
               <span class="glass-sheen opacity-60"></span>
               <span class="liquid-chip absolute left-3 top-3"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
             </span>

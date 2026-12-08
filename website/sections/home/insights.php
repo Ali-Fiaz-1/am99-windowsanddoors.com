@@ -8,8 +8,8 @@
 
     <div class="mt-14 flex flex-wrap items-end justify-between gap-8 md:mt-20">
       <div class="max-w-2xl">
-        <h2 class="text-h2 font-light" data-split>News, Tips &amp; Updates</h2>
-        <p class="mt-5 text-ink/65" data-reveal>Advice on choosing, caring for and upgrading your windows and doors.</p>
+        <h2 class="text-h2 font-light" data-split><?= e(tx('insights_h2')) ?></h2>
+        <p class="mt-5 text-ink/65" data-reveal><?= e(tx('insights_p')) ?></p>
       </div>
       <a href="<?= e(url('blog/')) ?>" class="btn btn-ghost-dark" data-reveal><span>View All Articles</span><span class="arrow">→</span></a>
     </div>

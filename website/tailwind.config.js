@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./**/*.php', './assets/js/**/*.js', '!./node_modules/**'],
+  content: ['./**/*.php', './assets/js/**/*.js', '!./node_modules/**', '!./app/**'],
   theme: {
     container: { center: true, screens: { '2xl': '1440px' } },
     extend: {

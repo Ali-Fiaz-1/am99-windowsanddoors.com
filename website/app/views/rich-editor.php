@@ -2,6 +2,25 @@
 $html = ($body['html'] ?? '') ?: ($record['type'] === 'post' ? post_default($record['path']) : '');
 $links = db()->query("SELECT path, h1 FROM pages WHERE status = 'published' ORDER BY path")->fetchAll();
 ?>
+<?php if ($record['type'] === 'post'):
+    global $SERVICES;
+    $meta = post_meta($record['path'], $body);
+    $allLabels = [];
+    foreach ($SERVICES as $svc) foreach ($svc['items'] as [$label]) $allLabels[] = $label;
+?>
+<fieldset class="post-details">
+  <legend>Post details</legend>
+  <label>Summary (shown on cards and in search results)<textarea name="body[meta][excerpt]" rows="3" maxlength="300"><?= e($meta['excerpt']) ?></textarea></label>
+  <label>Date<input type="date" name="body[meta][iso]" value="<?= e($meta['iso']) ?>"></label>
+  <label>Categories (comma separated, up to 5)<input type="text" name="body[meta][cats]" value="<?= e(implode(', ', $meta['cats'])) ?>"></label>
+  <label>Featured image
+    <select name="body[meta][img]"><?php foreach (image_names() as $n): ?><option value="<?= e($n) ?>"<?= $n === $meta['img'] ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select>
+  </label>
+  <div><strong>Services mentioned</strong>
+    <?php foreach ($allLabels as $label): ?><label class="check"><input type="checkbox" name="body[meta][related][]" value="<?= e($label) ?>"<?= in_array($label, $meta['related'], true) ? ' checked' : '' ?>> <?= e($label) ?></label><?php endforeach; ?>
+  </div>
+</fieldset>
+<?php endif; ?>
 <p class="note">Page text. On blog posts, Heading 2 builds the “In this article” list.</p>
 <div class="rt-bar" hidden>
   <select data-block aria-label="Text style"><option value="">Style…</option><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option><option value="h5">Heading 5</option><option value="h6">Heading 6</option><option value="blockquote">Quote</option></select>

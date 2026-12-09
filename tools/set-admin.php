@@ -25,6 +25,11 @@ function ask(string $label, bool $hidden = false): string
     echo $label;
     global $tty;
     if (!$hidden || !$tty) return rtrim((string) fgets(STDIN), "\r\n");
+    if (PHP_OS_FAMILY !== 'Windows' && !function_exists('shell_exec')) {
+        // Some hosts switch shell_exec off, so the typing cannot be hidden. Say so rather than fail.
+        echo '(this server cannot hide typing; clear the screen afterwards) ';
+        return rtrim((string) fgets(STDIN), "\r\n");
+    }
     if (PHP_OS_FAMILY === 'Windows') {
         $v = shell_exec('powershell -NoProfile -Command "$s = Read-Host -AsSecureString; [Net.NetworkCredential]::new(\'\', $s).Password"');
         return rtrim((string) $v, "\r\n");

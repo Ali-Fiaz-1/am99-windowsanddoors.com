@@ -1,18 +1,21 @@
 <?php defined("ROOT_PATH") or exit;
-/** @var array $SITE @var array $NAV @var array $SERVICES */
+/** @var array $SITE @var array $NAV @var array $SERVICES @var array $SEO */
 $page_title = $page_title ?? $SITE['name'];
-$page_desc  = $page_desc ?? 'Custom glass, aluminium and uPVC windows, doors and architectural installations for homes and businesses in Lahore.';
+$page_desc  = $page_desc ?? ($SEO['default_desc'] ?: 'Custom glass, aluminium and uPVC windows, doors and architectural installations for homes and businesses in Lahore.');
 $canonical  = (isset($_SERVER['HTTP_HOST']) ? ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] : '') . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-$og_image   = asset('img/hero-1.webp');
+$origin     = isset($_SERVER['HTTP_HOST']) ? ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] : '';
+$og_image   = asset('img/' . ($SEO['default_share'] ?: 'hero-1') . '.webp');
 $pub        = published_page();
 $page_title = ($pub['seo_title'] ?? '') ?: $page_title;
+if ($SEO['title_suffix'] !== '' && !str_contains($page_title, trim($SEO['title_suffix'], ' |-–—'))) $page_title .= ' ' . $SEO['title_suffix'];
 $page_desc  = ($pub['meta_desc'] ?? '') ?: $page_desc;
 $canonical  = ($pub['canonical'] ?? '') ?: $canonical;
 $og_title   = ($pub['og_title'] ?? '') ?: $page_title;
 $og_desc    = ($pub['og_desc'] ?? '') ?: $page_desc;
 $share      = ($pub['og_image'] ?? '') ?: $og_image;
+if (str_starts_with($share, '/') && !str_starts_with($share, '//')) $share = $origin . $share;   // social sites need a full address
 $robots     = [!empty($pub['noindex']) ? 'noindex' : '', !empty($pub['nofollow']) ? 'nofollow' : ''];
-$robots     = defined('AM99_PREVIEW') ? 'noindex, nofollow' : implode(', ', array_filter($robots));
+$robots     = defined('AM99_PREVIEW') || !empty($SEO['discourage']) ? 'noindex, nofollow' : implode(', ', array_filter($robots));
 ?>
 <!doctype html>
 <html lang="en-PK" class="no-js">
@@ -24,6 +27,9 @@ $robots     = defined('AM99_PREVIEW') ? 'noindex, nofollow' : implode(', ', arra
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php if ($robots !== ''): ?>
 <meta name="robots" content="<?= e($robots) ?>">
+<?php endif; ?>
+<?php if ($SEO['google_verify'] !== ''): ?><meta name="google-site-verification" content="<?= e($SEO['google_verify']) ?>">
+<?php endif; if ($SEO['bing_verify'] !== ''): ?><meta name="msvalidate.01" content="<?= e($SEO['bing_verify']) ?>">
 <?php endif; ?>
 <meta name="theme-color" content="#14181C">
 <meta property="og:type" content="website">

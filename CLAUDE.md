@@ -1,6 +1,7 @@
 # AM99 Windows & Doors
 
-**Read `HANDOFF.md` in this folder first — start with its §0 "LATEST UPDATE" (newest work, current open items, working deploy recipe).** It has the full project state, what is done, what is left,
+**Read `WHAT-WE-DID.md` first (newest summary, 2026-12-09: speed pass + admin dashboard progress and next steps), then `HANDOFF.md`.**
+**Read `HANDOFF.md` in this folder — start with its §0 "LATEST UPDATE" (newest work, current open items, working deploy recipe).** It has the full project state, what is done, what is left,
 hosting/deploy instructions (including a warning about the shared Hostinger account), design rules,
 and things the user has explicitly rejected.
 Latest deployed build: `AM99-website-upload-v9.zip` (live = local, 2026-11-28). The dear-lawngreen site is client-approved ("Option B"); the other build in `D:\AM99-01` is "Option A".

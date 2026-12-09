@@ -50,6 +50,10 @@ function clean_field(string $type, $v)
         case 'images': return array_values(array_intersect(array_filter(array_map('trim', explode(',', $text($v, 600))), 'strlen'), image_names()));
         case 'cats': return array_values(array_intersect(array_keys($SERVICES), array_filter((array) $v, 'is_string')));
         case 'long': return $text($v, 2000);
+        case 'lines': return is_string($v) ? implode("
+", array_slice(array_filter(array_map(fn($l) => mb_substr(trim($l), 0, 200), preg_split('/
+||
+/', mb_substr($v, 0, 3000))), 'strlen'), 0, 40)) : '';
         default: return $text($v, 600);
     }
 }
@@ -60,6 +64,8 @@ function collection_input(string $key, $in): array
     [, , , $shape, $columns] = collections()[$key];
     $in = is_array($in) ? $in : [];
     $problems = [];
+
+    if ($key === 'seo') return seo_input($columns, $in);
 
     if ($shape === 'map') {
         $value = [];
@@ -93,6 +99,10 @@ function collection_input(string $key, $in): array
                 || ($key === 'stats' && $f === '1') || (in_array($key, ['nav', 'footer'], true) && $f === '1') || ($key === 'reviews' && $f === '2');
             if (!$optional && ($v === '' || $v === [])) $problems[] = "Row " . (count($rows) + 1) . ": \"$label\" is empty or not valid.";
             if (in_array($key, ['nav', 'footer'], true) && $f === '1' && !preg_match('#^(https://\S+|[a-z0-9/\-]*)$#', (string) $v)) $problems[] = "Row " . (count($rows) + 1) . ': use a page address like about-us/ or a full https:// link.';
+            if ($key === 'faq_more' && $f === '2') {
+                if (!$v) $problems[] = "Row " . (count($rows) + 1) . ": say which pages should show this question.";
+                foreach ((array) $v as $pg) if (!preg_match('#^[a-z0-9/-]*$#', $pg)) $problems[] = "Row " . (count($rows) + 1) . ": \"$pg\" is not a page address like about-us/.";
+            }
             if ($key === 'nav' && $f === 'mega') { if ($v) $row['mega'] = true; continue; }
             $row[is_numeric($f) ? (int) $f : $f] = $v;
         }
@@ -117,4 +127,21 @@ function collection_undo(string $key): void
     $row = stored($key);
     if (!$row) return;
     collection_save($key, $row['prev'] === null ? null : json_decode($row['prev'], true));
+}
+
+/** Search settings: simple checks, and robots lines may never open /admin or /api. */
+function seo_input(array $columns, array $in): array
+{
+    $problems = [];
+    $value = [];
+    foreach ($columns as $f => [, $type]) $value[$f] = clean_field($type, $in[$f] ?? '');
+    foreach (['google_verify', 'bing_verify'] as $f) {
+        if ($value[$f] !== '' && !preg_match('/^[A-Za-z0-9_-]{10,120}$/', $value[$f])) $problems[] = $columns[$f][0] . ' should be just the code, with no spaces or quote marks.';
+    }
+    if (mb_strlen($value['title_suffix']) > 60) $problems[] = 'The title ending is too long.';
+    foreach (array_filter(explode("\n", $value['robots_extra'])) as $line) {
+        if (!preg_match('#^(User-agent|Allow|Disallow|Crawl-delay|Sitemap):\s*\S*$#i', $line)) $problems[] = "robots.txt line not allowed: \"$line\".";
+        elseif (preg_match('#^Allow:\s*/(admin|api)#i', $line)) $problems[] = 'The dashboard and /api must stay blocked, so that Allow line is not accepted.';
+    }
+    return [$value, array_slice($problems, 0, 6)];
 }

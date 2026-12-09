@@ -3,6 +3,7 @@
  * FAQ accordion with FAQPage schema.
  * @var array $faq  title, intro?, items [[q, a]...], image?, label?, index?, search? (bool), groups? [[name, items]]
  */
+$GLOBALS['faq_rendered'] = true;
 $groups = $faq['groups'] ?? [['', $faq['items']]];
 $all = array_merge(...array_map(fn($g) => $g[1], $groups));
 $n = 0;

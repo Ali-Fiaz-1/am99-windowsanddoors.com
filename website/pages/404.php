@@ -1,4 +1,5 @@
 <?php defined("ROOT_PATH") or exit;
+if (http_response_code() === 404) notfound_log();
 $page_title = 'Page Not Found | AM99 Windows & Doors';
 $page_desc  = 'The page you were looking for could not be found.';
 $body_class = 'page-404';

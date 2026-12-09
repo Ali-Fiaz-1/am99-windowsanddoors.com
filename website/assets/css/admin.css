@@ -86,3 +86,26 @@ td:nth-child(2) { overflow-wrap: anywhere; white-space: normal; }
 .row { display: grid; gap: 10px; padding: 12px 14px; background: #fff; }
 .rowhead { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
 .new .editor { padding-bottom: 14px; }
+.post-details { gap: 12px; }
+legend { font-weight: 600; padding: 0 6px; }
+.medialist { list-style: none; padding: 0; display: grid; gap: 14px; }
+.medialist li { display: grid; grid-template-columns: 160px 1fr; gap: 14px; padding: 12px 14px; background: #fff; }
+.medialist li > img { width: 160px; height: auto; align-self: start; background: #eee; }
+.mediabody { display: grid; gap: 6px; min-width: 0; }
+.mediabody small, .used { color: #555; margin: 0; overflow-wrap: anywhere; }
+.mediabody form { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+input.missing { border-color: #b3261e; }
+.brandrow { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; }
+.brandimg { max-width: 120px; height: auto; background: #ddd; }
+.filter { display: flex; gap: 8px; margin: 10px 0; }
+@media (max-width: 640px) { .medialist li { grid-template-columns: 1fr; } .mediabody form, .brandrow { grid-template-columns: 1fr; } }
+form.inline { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+td select { max-width: 200px; }
+.medialist li.enq { grid-template-columns: 1fr; }
+.prio { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; margin-right: 6px; background: #e4e0d6; }
+.prio.p1 { background: #fdecec; color: #8f1d1d; }
+.prio.p2 { background: #fff3d6; color: #7a5200; }
+.btn-link { display: inline-block; padding: 7px 14px; border-radius: 8px; background: #14181C; color: #fff; text-decoration: none; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 20px; }
+.stat { background: #fff; padding: 14px; border-radius: 10px; text-decoration: none; color: inherit; display: block; }
+.stat b { display: block; font-size: 26px; font-weight: 600; }

@@ -14,7 +14,7 @@ $input = function (string $name, string $label, string $type, $v) use ($images, 
         return;
     }
     echo '<label>' . e($label);
-    if ($type === 'long') echo '<textarea name="' . $n . '" rows="3">' . e((string) $v) . '</textarea>';
+    if ($type === 'long' || $type === 'lines') echo '<textarea name="' . $n . '" rows="' . ($type === 'lines' ? 6 : 3) . '">' . e((string) $v) . '</textarea>';
     elseif ($type === 'icon' || $type === 'image') {
         echo '<select name="' . $n . '">' . ($type === 'image' ? '<option value="">Choose…</option>' : '');
         foreach ($type === 'icon' ? ICON_CHOICES : $images as $o) echo '<option value="' . e($o) . '"' . ($o === $v ? ' selected' : '') . '>' . e($o) . '</option>';

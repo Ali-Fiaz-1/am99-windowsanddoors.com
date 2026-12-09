@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS enquiries (
   service     VARCHAR(120)  NULL,
   message     TEXT          NULL,
   source      VARCHAR(40)   NOT NULL DEFAULT 'website',
-  status      ENUM('new','contacted','quoted','won','lost') NOT NULL DEFAULT 'new',
+  status      VARCHAR(12)   NOT NULL DEFAULT 'new',   -- new, contacted, closed
   ip          VARCHAR(45)   NULL,
   user_agent  VARCHAR(255)  NULL,
   created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,

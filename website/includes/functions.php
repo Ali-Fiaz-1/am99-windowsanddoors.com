@@ -36,7 +36,8 @@ function asset(string $path): string
  */
 function img(string $name, string $alt, array $opts = []): string
 {
-    global $MEDIA;
+    global $MEDIA, $MEDIA_ALT;
+    if (!empty($MEDIA_ALT[$name])) $alt = $MEDIA_ALT[$name];   // alt text written in the dashboard wins
     $base = ROOT_PATH . '/assets/img/' . $name;
     $src  = 'img/' . $name . '.webp';
     // Dimensions come from content/media.json (no file read per image); fall back to the file itself.
@@ -56,6 +57,33 @@ function img(string $name, string $alt, array $opts = []): string
         e(asset($src)), $srcset, e($alt), $w, $h, $load, $prio,
         e($opts['class'] ?? ''), isset($opts['attrs']) ? ' ' . $opts['attrs'] : ''
     );
+}
+
+/** Remember a missing address for the dashboard (a small file; the database is never used by visitors). */
+function notfound_log(): void
+{
+    $path = substr((string) preg_replace('/[^ -~]/', '', (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)), 0, 190);
+    if ($path === '' || ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') return;
+    $file = ROOT_PATH . '/storage/404.log';
+    if ((@filesize($file) ?: 0) > 400000) @file_put_contents($file, implode("
+", array_slice(file($file, FILE_IGNORE_NEW_LINES) ?: [], -1500)) . "
+", LOCK_EX);
+    $ref = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_HOST);
+    @file_put_contents($file, time() . "	" . $path . "	" . substr(preg_replace('/[^a-z0-9.-]/i', '', $ref), 0, 80) . "
+", FILE_APPEND | LOCK_EX);
+}
+
+/** Questions the dashboard placed on the page being shown: [[question, answer], …]. */
+function faq_for_page(): array
+{
+    global $FAQ_MORE, $ROUTE;
+    if (($ROUTE['status'] ?? 200) !== 200) return [];
+    $here = trim((string) ($ROUTE['path'] ?? ''), '/');
+    $out = [];
+    foreach ($FAQ_MORE as $r) {
+        foreach ((array) ($r[2] ?? []) as $p) if (trim((string) $p, '/') === $here) { $out[] = [$r[0], $r[1]]; break; }
+    }
+    return $out;
 }
 
 /** Inline SVG icon set (stroke icons, 24px grid). */

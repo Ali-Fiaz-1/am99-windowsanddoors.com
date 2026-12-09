@@ -69,16 +69,63 @@ function post_default(string $path): string
     return trim(str_replace("\r", '', (string) @file_get_contents(ROOT_PATH . '/content/posts/' . basename($path) . '.html')));
 }
 
-/** Stored only when it differs from the original, so untouched posts stay byte-for-byte as they were. */
-function post_input(string $path, array $current, $in): array
+/** The built-in details of a post (excerpt, date, categories, image, related services). */
+function post_builtin(string $path): array
 {
-    if (!is_array($in) || !is_string($in['html'] ?? null)) return $current;
-    $clean = rich_clean(str_replace("\r", '', $in['html']));
-    $flat = fn(string $h) => preg_replace('/\s+/u', '', rich_clean($h));
-    return $clean === '' || $flat($clean) === $flat(post_default($path)) ? [] : ['html' => $clean];
+    foreach (builtin('POSTS') as $p) {
+        if ($p['slug'] === basename(rtrim($path, '/'))) return ['excerpt' => $p['excerpt'], 'iso' => $p['iso'], 'img' => $p['img'], 'cats' => $p['cats'], 'related' => $p['related']];
+    }
+    return ['excerpt' => '', 'iso' => '', 'img' => '', 'cats' => [], 'related' => []];
 }
 
+/** Text of a post as shown in the editor: saved details over the built-in ones. */
+function post_meta(string $path, array $body): array
+{
+    return array_replace(post_builtin($path), $body['meta'] ?? []);
+}
+
+/**
+ * Form => what is stored. For the four original posts only differences are kept, so untouched posts
+ * stay byte-for-byte as they were. Posts made in the dashboard keep everything.
+ */
+function post_input(string $path, array $current, $in): array
+{
+    if (!is_array($in)) return $current;
+    global $SERVICES;
+    $isNew = !empty($current['new']);
+    $line = fn($v, int $max) => is_string($v) ? mb_substr(trim((string) preg_replace('/\s+/u', ' ', $v)), 0, $max) : '';
+    $labels = [];
+    foreach ($SERVICES as $svc) foreach ($svc['items'] as [$label]) $labels[] = $label;
+
+    $meta = [];
+    $form = $in['meta'] ?? [];
+    $iso = $line($form['iso'] ?? '', 10);
+    $meta['iso'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $iso) && strtotime($iso) ? $iso : '';
+    $meta['excerpt'] = $line($form['excerpt'] ?? '', 300);
+    $meta['img'] = in_array($form['img'] ?? '', image_names(), true) ? $form['img'] : '';
+    $meta['cats'] = array_slice(array_values(array_unique(array_filter(array_map(fn($c) => $line($c, 30), explode(',', $line($form['cats'] ?? '', 200))), 'strlen'))), 0, 5);
+    $meta['related'] = array_values(array_intersect($labels, array_filter((array) ($form['related'] ?? []), 'is_string')));
+
+    $out = $isNew ? ['new' => true] : [];
+    $built = post_builtin($path);
+    $keep = array_filter($meta, fn($v, $k) => $isNew || $v !== $built[$k], ARRAY_FILTER_USE_BOTH);
+    if (!$isNew) $keep = array_filter($keep, fn($v) => $v !== '' && $v !== []);   // blank means "unchanged" for original posts
+    if ($keep) $out['meta'] = $keep;
+
+    if (is_string($in['html'] ?? null)) {
+        $clean = rich_clean(str_replace("\r", '', $in['html']));
+        $flat = fn(string $h) => preg_replace('/\s+/u', '', rich_clean($h));
+        if ($isNew ? $clean !== '' : ($clean !== '' && $flat($clean) !== $flat(post_default($path)))) $out['html'] = $clean;
+    }
+    return $out;
+}
 function post_problems(array $body): array
 {
-    return preg_match('#<img(?![^>]*\salt=)[^>]*>#', $body['html'] ?? '') ? ['Every image needs alt text, or must be marked decorative.'] : [];
+    $p = preg_match('#<img(?![^>]*\salt=)[^>]*>#', $body['html'] ?? '') ? ['Every image needs alt text, or must be marked decorative.'] : [];
+    if (!empty($body['new'])) {
+        $m = $body['meta'] ?? [];
+        if (($body['html'] ?? '') === '') $p[] = 'The article text is empty.';
+        foreach (['excerpt' => 'The summary', 'iso' => 'The date', 'img' => 'The featured image'] as $k => $label) if (($m[$k] ?? '') === '') $p[] = "$label is empty.";
+    }
+    return $p;
 }

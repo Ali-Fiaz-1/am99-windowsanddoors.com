@@ -115,7 +115,7 @@ function page_trash(array $page, string $target): ?string
         $code = $gone ? 410 : 301;
         db()->prepare('REPLACE INTO redirects (from_path, to_path, code, owner_path) VALUES (?, ?, ?, ?)')
             ->execute([address_of($page), $to, $code, $page['path']]);
-        db()->prepare('UPDATE redirects SET to_path = ?, code = ? WHERE to_path = ? AND code = 301')->execute([$to, $code, $page['path']]);
+        db()->prepare('UPDATE redirects SET to_path = ?, code = ? WHERE to_path = ? AND code IN (301, 302)')->execute([$to, $code, $page['path']]);
     }
     published_write();
     return null;
@@ -151,7 +151,10 @@ function custom_input(array $current, $in): array
     if (!is_array($in)) return $current;
     $intro = is_string($in['intro'] ?? null) ? mb_substr(trim((string) preg_replace('/\s+/u', ' ', $in['intro'])), 0, 600) : '';
     $image = is_string($in['image'] ?? null) && preg_match('/^[\w-]+$/', $in['image']) && is_file(ROOT_PATH . "/assets/img/{$in['image']}.webp") ? $in['image'] : 'page-services-banner';
-    return ['custom' => true, 'intro' => $intro, 'image' => $image, 'html' => rich_clean(is_string($in['html'] ?? null) ? $in['html'] : '')];
+    $out = ['custom' => true, 'intro' => $intro, 'image' => $image, 'html' => rich_clean(is_string($in['html'] ?? null) ? $in['html'] : '')];
+    if (!empty($current['area'])) $out = ['area' => true] + $out + area_extra_input($in);
+    if (!empty($current['areas_hub'])) $out['areas_hub'] = true;
+    return $out;
 }
 
 function custom_problems(array $body): array
@@ -176,4 +179,19 @@ function preview_make(array $page): string
     $token = bin2hex(random_bytes(16));
     file_put_contents("$dir/$token.json", json_encode($all, JSON_UNESCAPED_UNICODE));
     return url($page['path']) . '?preview=' . $token;
+}
+
+/** A new draft blog post. Returns its id or a message. */
+function post_create(string $title, string $slug): int|string
+{
+    $title = mb_substr(trim((string) preg_replace('/\s+/u', ' ', $title)), 0, 120);
+    if (mb_strlen($title) < 5) return 'Give the post a title of at least 5 letters.';
+    $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($slug !== '' ? $slug : $title)), '-');
+    $path = address_clean('blog/' . substr($slug, 0, 80));
+    if ($path === null || substr_count($path, '/') !== 2) return 'That address is not allowed.';
+    if (address_taken($path)) return 'Another page already uses that address.';
+    $body = ['new' => true, 'meta' => ['iso' => date('Y-m-d'), 'excerpt' => '', 'cats' => [], 'img' => 'blog-choose-windows', 'related' => []], 'html' => ''];
+    db()->prepare("INSERT INTO pages (path, type, h1, seo_title, meta_desc, body, status) VALUES (?, 'post', ?, '', '', ?, 'draft')")
+        ->execute([$path, $title, json_encode($body, JSON_UNESCAPED_UNICODE)]);
+    return (int) db()->lastInsertId();
 }

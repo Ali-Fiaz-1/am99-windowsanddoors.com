@@ -8,6 +8,16 @@ defined("ROOT_PATH") or exit;
 
 $CONTENT = json_decode((string) file_get_contents(ROOT_PATH . '/content/pages.json'), true) ?: [];
 $MEDIA   = json_decode((string) file_get_contents(ROOT_PATH . '/content/media.json'), true) ?: [];
+// Photos uploaded, replaced or re-described in the dashboard (alt text written there beats the built-in one).
+$MEDIA_ALT = [];
+if ($__m = published_all()['_data']['media'] ?? null) {
+    foreach ($__m['up'] ?? [] as $__n => $__v) $MEDIA[$__n] = $__v;
+    foreach ($__m['dim'] ?? [] as $__n => $__d) if (isset($MEDIA[$__n])) { $MEDIA[$__n][0] = $__d[0]; $MEDIA[$__n][1] = $__d[1]; }
+    $MEDIA_ALT = $__m['alt'] ?? [];
+    foreach ($MEDIA_ALT as $__n => $__a) if (isset($MEDIA[$__n])) $MEDIA[$__n][2] = $__a;
+    unset($__n, $__v, $__d, $__a);
+}
+unset($__m);
 
 // Sections edited in the dashboard replace the built-in text everywhere it is used (page, cards, grids).
 foreach (published_services() as $slug => $s) {
@@ -85,7 +95,7 @@ function route_resolve(): array
     $redirect = $all['_redirects'][$asked] ?? null;
     if ($redirect && !isset($byAddress[$asked])) {
         if ($redirect[1] === 410) return ['page' => '404', 'params' => [], 'status' => 410, 'path' => null];
-        header('Location: ' . url($redirect[0]), true, 301);
+        header('Location: ' . (str_starts_with($redirect[0], 'https://') ? $redirect[0] : url($redirect[0])), true, $redirect[1] === 302 ? 302 : 301);
         exit;
     }
 

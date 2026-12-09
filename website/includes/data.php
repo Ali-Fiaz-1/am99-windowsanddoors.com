@@ -153,6 +153,8 @@ $POSTS = [
 foreach ($POSTS as &$p) { $p['url'] = 'blog/' . $p['slug'] . '/'; } unset($p);
 
 // FAQs page (from the current site's FAQs page)
+$SEO = ['discourage' => false, 'title_suffix' => '', 'default_desc' => '', 'default_share' => '', 'google_verify' => '', 'bing_verify' => '', 'robots_extra' => ''];
+$FAQ_MORE = [];   // questions the dashboard places on other pages: [question, answer, [page addresses]]
 $FAQ_PAGE = [
     ['Which window and door systems do you offer?', 'We work with uPVC and aluminium systems for windows, sliding doors and entrance doors, with single or double glazing. We’ll recommend the right option for your space and budget.'],
     ['Do you visit the site for measurements?', 'Yes. Book a visit and our team will measure on site so every frame is made to fit your openings.'],

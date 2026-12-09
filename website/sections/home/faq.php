@@ -1,4 +1,5 @@
 <?php defined("ROOT_PATH") or exit; /** @var array $FAQS @var array $SITE */ ?>
+<?php $GLOBALS['faq_rendered'] = true; ?>
 <section class="relative bg-paper py-24 md:py-36" id="faqs">
   <div class="container">
     <div class="section-rule border-ink/15 text-ink/60">

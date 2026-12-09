@@ -1,4 +1,5 @@
 <?php defined("ROOT_PATH") or exit; /** @var array $SITE @var array $SERVICES */ ?>
+<?php if (empty($GLOBALS['faq_rendered']) && ($__more = faq_for_page())) { $faq = ['title' => 'Questions about this page', 'items' => $__more, 'label' => 'FAQs']; require ROOT_PATH . '/partials/faq.php'; } ?>
 </main>
 
 <footer class="relative overflow-hidden bg-ink-900 text-white" id="siteFooter">

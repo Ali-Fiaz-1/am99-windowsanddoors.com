@@ -86,3 +86,23 @@ CREATE TABLE IF NOT EXISTS settings (
   prev MEDIUMTEXT  NULL,
   PRIMARY KEY (k)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Phase 5: enquiries (same table the quote form already writes to). Statuses are new, contacted, closed.
+CREATE TABLE IF NOT EXISTS enquiries (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name        VARCHAR(120)  NOT NULL,
+  phone       VARCHAR(30)   NOT NULL,
+  email       VARCHAR(160)  NULL,
+  service     VARCHAR(120)  NULL,
+  message     TEXT          NULL,
+  source      VARCHAR(40)   NOT NULL DEFAULT 'website',
+  status      VARCHAR(12)   NOT NULL DEFAULT 'new',
+  ip          VARCHAR(45)   NULL,
+  user_agent  VARCHAR(255)  NULL,
+  created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_created (created_at),
+  KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE enquiries MODIFY status VARCHAR(12) NOT NULL DEFAULT 'new';
+UPDATE enquiries SET status = 'closed' WHERE status IN ('quoted', 'won', 'lost');

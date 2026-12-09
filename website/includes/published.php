@@ -68,3 +68,27 @@ function svc_img(string $slug, string $kind): string
     $from = published_services()[$slug]['body']['image'] ?? '';
     return 'svc-' . ($from !== '' ? $from : $slug) . '-' . $kind;
 }
+
+/** Blog posts written or adjusted in the dashboard are merged into $POSTS (newest first). */
+function published_add_posts(array &$posts): void
+{
+    $slugs = array_column($posts, 'slug');
+    $changed = false;
+    foreach (published_all() as $path => $row) {
+        if (!is_string($path) || !preg_match('#^blog/([a-z0-9-]+)/$#', $path, $m) || empty($row['body'])) continue;
+        $b = $row['body'];
+        $meta = $b['meta'] ?? [];
+        $i = array_search($m[1], $slugs, true);
+        if ($i === false) {
+            if (empty($b['new'])) continue;
+            $posts[] = ['title' => $row['h1'], 'excerpt' => '', 'date' => '', 'iso' => '', 'img' => 'blog-choose-windows', 'slug' => $m[1], 'cats' => [], 'read' => 1, 'related' => [], 'url' => $path];
+            $i = array_key_last($posts);
+            $slugs[$i] = $m[1];
+        }
+        foreach (['excerpt', 'img', 'cats', 'related'] as $k) if (isset($meta[$k])) $posts[$i][$k] = $meta[$k];
+        if (!empty($meta['iso'])) { $posts[$i]['iso'] = $meta['iso']; $posts[$i]['date'] = date('F j, Y', strtotime($meta['iso'])); }
+        if (!empty($b['html'])) $posts[$i]['read'] = max(1, (int) ceil(str_word_count(strip_tags($b['html'])) / 200));
+        $changed = true;
+    }
+    if ($changed) usort($posts, fn($a, $b) => strcmp((string) $b['iso'], (string) $a['iso']));   // stable: ties keep their order
+}

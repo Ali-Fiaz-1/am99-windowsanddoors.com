@@ -19,6 +19,9 @@ $SITE = [
     'instagram'   => 'https://www.instagram.com/am99windowsanddoors/',
     'map_embed'   => 'https://maps.google.com/maps?q=AM99%20Office%2C%20AR%20Complex%2C%20Near%20NetSol%2C%20Service%20Lane%2C%20Ring%20Road%2C%20Lahore&t=m&z=15&output=embed&iwloc=near',
     'map_link'    => 'https://www.google.com/maps/search/?api=1&query=AM99%20Office%2C%20AR%20Complex%2C%20Near%20NetSol%2C%20Ring%20Road%2C%20Lahore',
+    'email'       => '',
+    'ga4'         => '',
+    'gtm'         => '',
     'developer'   => ['name' => 'Pexdel', 'url' => 'https://pexdel.com/'],
 ];
 
@@ -68,6 +71,8 @@ $SERVICES = [
         ],
     ],
 ];
+
+$FOOTER_LINKS = [['Home', ''], ['About Us', 'about-us/'], ['Services', 'services/'], ['Projects', 'projects/'], ['Blog', 'blog/'], ['FAQs', 'faqs/'], ['Contact Us', 'contact-us/']];
 
 $NAV = [
     ['Home', ''],

@@ -4,6 +4,7 @@ $live = $GREVIEWS && !empty($GREVIEWS['reviews']);
 $cards = $live
     ? $GREVIEWS['reviews']
     : array_map(fn($r) => ['rating' => 5, 'text' => $r[0], 'name' => $r[1], 'photo' => '', 'author_url' => '', 'when' => $r[2], 'url' => ''], $REVIEWS);
+if (!$cards) return;   // no approved testimonials: no section
 $readUrl  = $GREVIEWS['maps_url'] ?? $SITE['map_link'];
 $writeUrl = $GREVIEWS['write_url'] ?? $SITE['map_link'];
 ?>

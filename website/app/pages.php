@@ -104,6 +104,7 @@ function published_write(): void
     foreach (db()->query('SELECT from_path, to_path, code FROM redirects') as $x) $all['_redirects'][$x['from_path']] = [$x['to_path'], (int) $x['code']];
     $next = db()->query('SELECT MIN(publish_at) FROM pages')->fetchColumn();
     if ($next !== null) $all['_next'] = (int) $next;
+    foreach (db()->query('SELECT k, v FROM settings WHERE v IS NOT NULL') as $x) $all['_data'][$x['k']] = json_decode($x['v'], true);
     $file = ROOT_PATH . PUBLISHED_FILE;
     $tmp = $file . '.tmp';
     if (file_put_contents($tmp, json_encode($all, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX) === false || !rename($tmp, $file)) {

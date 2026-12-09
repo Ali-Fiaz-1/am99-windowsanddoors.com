@@ -63,5 +63,5 @@ $n = 0;
   <script type="application/ld+json"><?= json_encode([
       '@context' => 'https://schema.org', '@type' => 'FAQPage',
       'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $all),
-  ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+  ], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 </section>

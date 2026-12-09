@@ -100,7 +100,7 @@ $others = array_values(array_filter($POSTS, fn($p) => $p['slug'] !== $post['slug
   </div>
 </section>
 
-<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'BlogPosting', 'headline' => $POSTS[$ROUTE['params']['i']]['title'], 'datePublished' => $POSTS[$ROUTE['params']['i']]['iso'], 'image' => asset('img/' . $POSTS[$ROUTE['params']['i']]['img'] . '.webp'), 'author' => ['@type' => 'Organization', 'name' => $SITE['name']], 'publisher' => ['@type' => 'Organization', 'name' => $SITE['name']]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'BlogPosting', 'headline' => $POSTS[$ROUTE['params']['i']]['title'], 'datePublished' => $POSTS[$ROUTE['params']['i']]['iso'], 'image' => asset('img/' . $POSTS[$ROUTE['params']['i']]['img'] . '.webp'), 'author' => ['@type' => 'Organization', 'name' => $SITE['name']], 'publisher' => ['@type' => 'Organization', 'name' => $SITE['name']]], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 
 <?php
 $quote = ['index' => 'Contact', 'source' => 'blog-post'];

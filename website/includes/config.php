@@ -53,5 +53,7 @@ require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/published.php';
 require_once __DIR__ . '/texts.php';
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/collections.php';
+apply_collections();
 published_add_services($SERVICES);
 require_once __DIR__ . '/google_reviews.php';

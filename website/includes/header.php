@@ -45,18 +45,25 @@ $robots     = defined('AM99_PREVIEW') ? 'noindex, nofollow' : implode(', ', arra
 <?php endif; ?>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 
+<?php // Analytics: nothing is added until an ID is saved in Settings. Never in previews.
+if (!defined('AM99_PREVIEW') && $SITE['gtm'] !== ''): ?>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',<?= json_encode($SITE['gtm']) ?>);</script>
+<?php endif; if (!defined('AM99_PREVIEW') && $SITE['ga4'] !== ''): ?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($SITE['ga4']) ?>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',<?= json_encode($SITE['ga4']) ?>);</script>
+<?php endif; ?>
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'HomeAndConstructionBusiness',
     'name' => $SITE['name'],
     'description' => $page_desc,
-    'telephone' => '+923224593283',
+    'telephone' => substr($SITE['phone_href'], 4),
     'image' => $og_image,
     'logo' => asset('img/logo-am99.png'),
     'parentOrganization' => ['@type' => 'Organization', 'name' => $SITE['parent']],
     'address' => [
         '@type' => 'PostalAddress',
-        'streetAddress' => 'AM99 Office, AR Complex, Near NetSol, Service Lane, Ring Road',
+        'streetAddress' => preg_replace('/,\s*Lahore\s*$/i', '', $SITE['address']),
         'addressLocality' => 'Lahore',
         'addressRegion' => 'Punjab',
         'addressCountry' => 'PK',
@@ -68,7 +75,8 @@ $robots     = defined('AM99_PREVIEW') ? 'noindex, nofollow' : implode(', ', arra
     ]],
     'areaServed' => 'Lahore',
     'sameAs' => [$SITE['facebook'], $SITE['instagram']],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+] + ($SITE['email'] !== '' ? ['email' => $SITE['email']] : []) + [
+], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 </head>
 <body class="<?= e($body_class ?? '') ?>">
 

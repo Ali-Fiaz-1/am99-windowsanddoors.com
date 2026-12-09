@@ -12,6 +12,7 @@ require __DIR__ . '/pages.php';
 require __DIR__ . '/sections.php';
 require __DIR__ . '/richtext.php';
 require __DIR__ . '/manage.php';
+require __DIR__ . '/lists.php';
 
 /** slug => [menu label, phase that builds it] */
 const ADMIN_MENU = [
@@ -124,6 +125,33 @@ try {
         }
         $rows = db()->query("SELECT id, path, h1, status, draft IS NOT NULL AS has_draft FROM pages WHERE type IN ('service','category') ORDER BY path")->fetchAll();
         admin_view('services', ['page' => $page, 'title' => 'Services', 'user' => $user, 'rows' => $rows, 'error' => $error, 'services' => $SERVICES]);
+        exit;
+    }
+
+    if (in_array($page, array_column(collections(), 0), true)) {
+        $mine = array_filter(collections(), fn($d) => $d[0] === $page);
+        $problems = [];
+        $typed = [];
+        if ($post) {
+            $key = is_string($_POST['set'] ?? null) ? $_POST['set'] : '';
+            $action = $_POST['action'] ?? '';
+            if (isset($mine[$key])) {
+                if ($action === 'save') {
+                    [$value, $problems] = collection_input($key, $_POST['v'] ?? []);
+                    if (!$problems) collection_save($key, $value);
+                    else $typed[$key] = $value;
+                } elseif ($action === 'undo') collection_undo($key);
+                elseif ($action === 'reset') collection_save($key, null);
+                if (!$problems) { log_activity("$action: " . $mine[$key][1]); admin_redirect("$page?done=1"); }
+            }
+        }
+        $sets = [];
+        foreach ($mine as $key => $def) {
+            $row = stored($key);
+            $sets[$key] = ['def' => $def, 'value' => $typed[$key] ?? current_value($key), 'saved' => $row !== null, 'open' => isset($typed[$key])];
+        }
+        admin_view('lists', ['page' => $page, 'title' => ADMIN_MENU[$page][0], 'user' => $user, 'sets' => $sets, 'problems' => $problems,
+            'done' => isset($_GET['done']) ? 'Saved. The website can take a few minutes to show it.' : null]);
         exit;
     }
 

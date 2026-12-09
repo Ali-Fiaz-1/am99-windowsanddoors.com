@@ -19,6 +19,8 @@ Open questions to the user: are testimonials and counters real; keep/nofollow Pe
 
 **Phase 2 complete locally (2026-12-08):** address changes with 301 (children move too; redirects point at the page, so no chains), create/duplicate/trash/restore for dashboard-made pages (410 or redirect), preview (storage/preview, 15 min), autosave, scheduling (published on the first visit after the time; Asia/Karachi). Deploy: also exclude local storage/preview and storage/backups. This supersedes the "still to do in Phase 2" notes above. Next: Phase 3, only when the user says so.
 
+**Phase 3a done locally (2026-12-08, uncommitted):** Settings, Menus, Blocks, FAQs, Testimonials, Projects screens (includes/collections.php, app/lists.php; save = live at once, with undo/reset). Testimonials show only when ticked, but only after the user first saves that screen. Fixed: editable text could break out of JSON-LD script blocks (JSON_HEX_TAG). **Phase 3b still to do:** Media (upload, WebP sizes, alt, where used, missing-alt report, logo, favicon), Blog (new posts, categories, featured image, schedule), shared FAQ placement on any page, services mega-menu/footer service column editing.
+
 ## 0a. Speed & cleanup pass (2026-12-06) — newest, read before §0
 
 Goal: faster loading and a leaner project **with no visual or animation change** (client-approved design). Verified by diffing the rendered HTML of all 30 pages before/after: only the home hero markup changed, as listed below.

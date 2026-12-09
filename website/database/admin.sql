@@ -78,3 +78,11 @@ CREATE TABLE IF NOT EXISTS redirects (
   owner_path VARCHAR(190) NULL,
   PRIMARY KEY (from_path)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Phase 3a: shared content. prev holds the value before the last save.
+CREATE TABLE IF NOT EXISTS settings (
+  k    VARCHAR(40) NOT NULL,
+  v    MEDIUMTEXT  NULL,
+  prev MEDIUMTEXT  NULL,
+  PRIMARY KEY (k)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

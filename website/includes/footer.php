@@ -35,7 +35,7 @@
       <div class="lg:col-span-2">
         <h3 class="label mb-6 text-white/50">Quick Links</h3>
         <ul>
-          <?php foreach ([['Home', ''], ['About Us', 'about-us/'], ['Services', 'services/'], ['Projects', 'projects/'], ['Blog', 'blog/'], ['FAQs', 'faqs/'], ['Contact Us', 'contact-us/']] as [$l, $h]): ?>
+          <?php foreach ($FOOTER_LINKS as [$l, $h]): ?>
             <li><a class="foot-link" href="<?= e(url($h)) ?>"><?= e($l) ?></a></li>
           <?php endforeach; ?>
         </ul>

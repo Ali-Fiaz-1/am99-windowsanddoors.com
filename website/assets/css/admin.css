@@ -83,3 +83,6 @@ td:nth-child(2) { overflow-wrap: anywhere; white-space: normal; }
 .preview { display: block; height: 75vh; border: 1px solid #c9c3b8; border-radius: 12px; background: #fff; }
 .preview.wide { width: 100%; }
 .preview.phone { width: 440px; max-width: 100%; }
+.row { display: grid; gap: 10px; padding: 12px 14px; background: #fff; }
+.rowhead { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.new .editor { padding-bottom: 14px; }

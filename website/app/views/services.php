@@ -26,7 +26,7 @@
               <option value="<?= e(basename($href)) ?>"><?= e($label) ?></option>
             <?php endforeach; endforeach; ?>
           </select>
-          <small>Uploading its own photos comes with Media (Phase 3).</small>
+          <small>For now the new page shows the photos of the service chosen above.</small>
         </label>
         <div><button type="submit">Create draft</button></div>
       </fieldset>

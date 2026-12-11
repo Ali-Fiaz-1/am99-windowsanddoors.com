@@ -35,6 +35,7 @@ const ADMIN_MENU = [
     'menus'        => ['Menus', 3],
     'redirects'    => ['Redirects & 404s', 4],
     'seo'          => ['SEO tools', 4],
+    'links'        => ['Link report', 4],
     'suggestions'  => ['Suggestions', 5],
     'enquiries'    => ['Enquiries', 5],
     'settings'     => ['Settings', 3],

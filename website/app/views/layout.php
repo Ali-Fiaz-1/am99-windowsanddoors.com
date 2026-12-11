@@ -9,7 +9,7 @@
         </tbody>
       </table>
     <?php elseif ($phase !== null): ?>
-      <p class="empty">Nothing here yet. This screen is built in phase <?= (int) $phase ?>.</p>
+      <p class="empty">Nothing here yet.</p>
     <?php else: ?>
       <p class="empty">There is no dashboard screen at this address.</p>
     <?php endif; ?>

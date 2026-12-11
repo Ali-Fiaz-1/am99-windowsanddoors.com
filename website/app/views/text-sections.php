@@ -20,7 +20,7 @@ $order = array_unique(array_merge($body['order'], array_diff(array_keys($defs), 
     <label class="check"><input type="checkbox" data-show<?= $hidden ? '' : ' checked' ?>> Show this section</label>
     <input type="hidden" name="body[hidden][]" value="<?= e($section) ?>"<?= $hidden ? '' : ' disabled' ?>>
     <?php foreach ($defs[$section][1] as $key => $def) $textField($key, $def); ?>
-    <?php if (!$defs[$section][1]): ?><p class="note">Its content is edited in a later phase; you can move or hide it here.</p><?php endif; ?>
+    <?php if (!$defs[$section][1]): ?><p class="note">The text of this section cannot be edited here yet; you can move or hide it.</p><?php endif; ?>
   </details>
 <?php endforeach; ?>
 </div>

@@ -36,7 +36,7 @@ $CONFIG = [
 
     // Where new enquiries are emailed (leave empty to only store them).
     'notify_email' => '',
-    'mail_from'    => 'no-reply@am99windowsanddoors.com',
+    'mail_from'    => 'no-reply@am99-windowsanddoors.com',
 ];
 
 if (is_file(__DIR__ . '/config.local.php')) {

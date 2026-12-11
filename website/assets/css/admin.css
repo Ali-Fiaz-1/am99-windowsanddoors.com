@@ -109,3 +109,9 @@ td select { max-width: 200px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 20px; }
 .stat { background: #fff; padding: 14px; border-radius: 10px; text-decoration: none; color: inherit; display: block; }
 .stat b { display: block; font-size: 26px; font-weight: 600; }
+/* long drop-down texts must not stretch the form */
+.editor, .editor label, .editor > div { min-width: 0; }
+.editor select, .editor input, .editor textarea { max-width: 100%; box-sizing: border-box; }
+.editor select { text-overflow: ellipsis; }
+.editor { grid-template-columns: minmax(0, 1fr); }
+.editor label:not(.check) { grid-template-columns: minmax(0, 1fr); }

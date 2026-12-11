@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AM99 Dashboard: Guide for the SEO person</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 11pt/1.5 "Segoe UI", Arial, sans-serif; color: #1b1f23; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 4pt; }
+  h2 { font-size: 17pt; margin: 26pt 0 6pt; padding-top: 8pt; border-top: 3px solid #14181C; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 16pt 0 4pt; page-break-after: avoid; }
+  p { margin: 5pt 0; }
+  ul, ol { margin: 5pt 0 5pt 18pt; padding: 0; }
+  li { margin: 2pt 0; }
+  .cover { padding: 40mm 0 10mm; }
+  .cover p.lead { font-size: 13pt; color: #444; max-width: 150mm; }
+  .box { border-left: 5px solid #1f6feb; background: #eef4ff; padding: 7pt 10pt; margin: 8pt 0; page-break-inside: avoid; }
+  .warn { border-left-color: #d97706; background: #fff6e5; }
+  .stop { border-left-color: #c1121f; background: #fdecec; }
+  .ok { border-left-color: #2a9d4b; background: #eaf7ee; }
+  figure { margin: 8pt 0 10pt; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #c9c3b8; display: block; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 10pt; page-break-inside: auto; }
+  th, td { border: 1px solid #c9c3b8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f0ece3; }
+  tr { page-break-inside: avoid; }
+  .n { display: inline-block; background: #e11d48; color: #fff; font-weight: 700; width: 17pt; height: 17pt; line-height: 17pt; text-align: center; border-radius: 50%; font-size: 9.5pt; margin-right: 3pt; }
+  .tag { display: inline-block; padding: 0 6pt; border-radius: 9pt; font-size: 9pt; font-weight: 600; }
+  .high { background: #fdecec; color: #8f1d1d; } .med { background: #fff3d6; color: #7a5200; } .low { background: #e4e0d6; color: #333; }
+  code { background: #f0ece3; padding: 0 3pt; border-radius: 3pt; font-size: 10pt; }
+  .toc { columns: 2; font-size: 10.5pt; }
+  .toc div { margin: 1pt 0; }
+  .pb { page-break-before: always; }
+  .small { font-size: 9.5pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>AM99 Windows &amp; Doors<br>Dashboard Guide for the SEO person</h1>
+  <p class="lead">A plain-language guide with screenshots. It explains every screen: what it is for, what each button does, and what happens on the website afterwards. No technical knowledge is needed.</p>
+  <p class="small">Version of 9 December 2026. Screens were captured from the working dashboard, using example data where noted.</p>
+</div>
+
+<h2 class="pb" style="border-top:0;margin-top:0">Contents</h2>
+<div class="toc">
+  <div>1. Read this first</div><div>2. Signing in</div><div>3. The menu and the Overview page</div><div>4. A good working routine</div>
+  <div>5. Pages (the main SEO tool)</div><div>6. Services</div><div>7. Blog</div><div>8. Area pages</div>
+  <div>9. Media (pictures and alt text)</div><div>10. Settings, FAQs, Menus, Blocks, Projects, Testimonials</div><div>11. Redirects &amp; 404s</div><div>12. SEO tools</div>
+  <div>13. Link report</div><div>14. Suggestions</div><div>15. Enquiries</div><div>16. Activity</div>
+  <div>17. What the website does by itself</div><div>18. What is not available yet</div><div>19. Checklists</div><div>20. Glossary</div>
+</div>
+
+<h2>1. Read this first</h2>
+<div class="box"><b>What this is.</b> The dashboard is a private control panel at <code>/admin</code> on the website. You use it to change page titles, descriptions, text, pictures, redirects and search settings without touching any code.</div>
+<h3>How a change reaches the website</h3>
+<table>
+  <tr><th>Where you work</th><th>What makes it live</th></tr>
+  <tr><td>Pages, Services, Blog posts, Area pages</td><td>Nothing changes until you press <b>Publish</b>. <b>Save draft</b>, autosave and <b>Preview</b> are safe: visitors never see them.</td></tr>
+  <tr><td>Settings, Menus, Blocks, FAQs, Testimonials, Projects, SEO tools</td><td>These go live as soon as you press <b>Save to website</b>. Each has <b>Undo last save</b> and <b>Reset to original</b>.</td></tr>
+  <tr><td>Media, Redirects, Enquiry status</td><td>Live immediately when you press their save or add button.</td></tr>
+</table>
+<div class="box warn"><b>Wait a few minutes.</b> The website keeps a copy of each page for up to 5 minutes to stay fast. After you publish, the old version can still show for a few minutes. Do not worry and do not publish again; refresh later.</div>
+<div class="box"><b>About the screenshots.</b> They come from a test copy of the dashboard. Some lists contain <b>example data that does not exist on the real website</b>: the three “Sample Customer” enquiries, the example redirects and missing addresses, and the two example areas (Gulberg, DHA Phase 5). In the SEO tab the Google preview shows the test address (<code>127.0.0.1</code>); on the real site it shows the real address. The red numbered boxes are added for this guide and are not part of the dashboard.</div>
+<div class="box stop"><b>Never do these.</b> Do not write reviews, years of experience, counters, certificates or areas that are not real. Do not share the password, and never type it into chat or email. If you forget it, ask the developer to reset it.</div>
+
+<h2>2. Signing in</h2>
+<figure style="width:60%"><img src="img/login.png" alt="Sign in page"><figcaption>Figure 1. The sign-in page at /admin.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> Type your <b>username</b>.</li>
+  <li><span class="n">2</span> Type your <b>password</b>.</li>
+  <li><span class="n">3</span> Click <b>Sign in</b>.</li>
+</ol>
+<ul>
+  <li>There is <b>one account only</b>. Sharing it is not recommended: the Activity page (section 16) records what was done but not by whom.</li>
+  <li>After <b>5 wrong tries</b> sign-in is locked for <b>15 minutes</b>. Wait; do not keep trying.</li>
+  <li>After <b>60 minutes with no activity</b> you are signed out automatically. Click <b>Log out</b> (top right) when you finish.</li>
+  <li>Search engines are told never to list the dashboard.</li>
+</ul>
+
+<h2 class="pb">3. The menu and the Overview page</h2>
+<figure><img src="img/overview.png" alt="Overview"><figcaption>Figure 2. Overview with the menu on the left. The stat boxes are links.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Numbers at a glance.</b> New enquiries, pages with a draft waiting, scheduled pages, high-priority suggestions, broken links, pages nobody links to, and missing addresses (404). Click a box to open the right screen. Broken links and orphan pages show 0 until you run the Link report (section 13).</li>
+  <li><span class="n">2</span> <b>Top suggestions.</b> The most important problems found automatically (section 14).</li>
+  <li><span class="n">3</span> <b>The menu.</b> Every screen of the dashboard.</li>
+</ol>
+<h3>What each menu item is for</h3>
+<table>
+  <tr><th>Menu item</th><th>Use it to</th></tr>
+  <tr><td>Overview</td><td>See what needs attention.</td></tr>
+  <tr><td>Pages</td><td>Edit any page: text, title, description, address, sharing, publish and schedule. <b>The main SEO tool.</b></td></tr>
+  <tr><td>Services</td><td>See the 3 service groups and their pages, and add a new service.</td></tr>
+  <tr><td>Area pages</td><td>Create location pages (draft and hidden from Google until you decide).</td></tr>
+  <tr><td>Projects</td><td>Edit the project lists and the installation gallery.</td></tr>
+  <tr><td>Blog</td><td>Write and manage blog posts.</td></tr>
+  <tr><td>FAQs</td><td>Edit questions and answers, and show a question on other pages.</td></tr>
+  <tr><td>Testimonials</td><td>Add, edit or hide testimonials. Each needs a “real client, permission received” tick.</td></tr>
+  <tr><td>Media</td><td>Upload and replace pictures; write alt text; find pictures without alt text.</td></tr>
+  <tr><td>Blocks</td><td>Edit repeated sections: “Why choose us”, process steps, counters, brand lists, moving service names.</td></tr>
+  <tr><td>Menus</td><td>Edit the header menu and the footer “Quick Links”.</td></tr>
+  <tr><td>Redirects &amp; 404s</td><td>Send old addresses to new ones; fix addresses people asked for that do not exist.</td></tr>
+  <tr><td>SEO tools</td><td>Title ending, default description and share picture, Google codes, robots.txt, “do not list the website”.</td></tr>
+  <tr><td>Link report</td><td>Check every link between pages.</td></tr>
+  <tr><td>Suggestions</td><td>Advice on what to improve, plus a local SEO checklist.</td></tr>
+  <tr><td>Enquiries</td><td>Messages from the quote form, with status and CSV download.</td></tr>
+  <tr><td>Settings</td><td>Company name, address, phone, WhatsApp, social links, Google Analytics / Tag Manager IDs.</td></tr>
+  <tr><td>Activity</td><td>A log of what happened and when.</td></tr>
+</table>
+
+<h2>4. A good working routine</h2>
+<ol>
+  <li><b>Open Overview.</b> Check new enquiries and High suggestions.</li>
+  <li><b>Open Suggestions.</b> Work through <span class="tag high">High</span> first. Use <b>Fix</b> to jump to the right place.</li>
+  <li><b>Edit in Pages</b> (title, description, text). Save draft, then <b>Preview</b>, then <b>Publish</b>.</li>
+  <li><b>Check Redirects &amp; 404s</b> once a week. Redirect anything real people asked for.</li>
+  <li><b>Run the Link report</b> after big changes, and at least monthly.</li>
+  <li><b>Tick the local SEO checklist</b> (section 14) as you complete each item outside the website.</li>
+</ol>
+
+<h2 class="pb">5. Pages: the main SEO tool</h2>
+<h3>5.1 The page list</h3>
+<figure><img src="img/pages.png" alt="Pages list"><figcaption>Figure 3. Pages. (The two “Areas” rows and “Areas We Serve” are example drafts.)</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Search pages</b> by name or address.</li>
+  <li><span class="n">2</span> <b>Filter.</b> All pages, Has a draft, Hidden from Google, Title or description too long, Trash. Press <b>Show</b> to apply.</li>
+  <li><span class="n">3</span> <b>Create a page.</b> Opens a small form (page name and an optional address ending). It creates a <b>draft</b>; nothing goes live.</li>
+  <li><span class="n">4</span> <b>Title and Description columns</b> show the number of characters. A number turns <b>red</b> when it is too long (title over 60, description over 160). Indented pages are children of the page above.</li>
+  <li><span class="n">5</span> <b>Click a page name</b> to open its editor.</li>
+</ol>
+<p>The <b>Status</b> column says <b>Published</b>, <b>Not live</b> (a draft that was never published), <b>Draft waiting</b> (a published page that has unpublished edits), <b>Scheduled</b>, or <b>In trash</b>. “, noindex” is added when the page is hidden from Google.</p>
+
+<h3>5.2 The page editor</h3>
+<p>Every page has five tabs: <b>Content, URL &amp; Parent, SEO, Social, Advanced</b>. The buttons under the tabs work for all of them.</p>
+
+<h3>Content tab</h3>
+<figure><img src="img/editor-content.png" alt="Editor, Content tab"><figcaption>Figure 4. The Content tab of a service page.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>The tabs.</b> Click to switch. Nothing is lost when you switch.</li>
+  <li><span class="n">2</span> <b>H1 (main heading).</b> The big heading visitors see. Every page must have exactly one. Write it for people and include the main phrase naturally.</li>
+  <li><span class="n">3</span> <b>Sections.</b> Page content is a list of sections in page order. Use the <b>↑ ↓ arrows</b> to move a section; untick a section to hide it. Each section has its own text boxes (headings, paragraphs). Blog posts and pages you create yourself use a text editor instead (see sections 7 and 9).</li>
+  <li><span class="n">4</span> <b>Buttons.</b> <b>Save draft</b> keeps your work without publishing. <b>Preview</b> opens your draft the way visitors will see it, with <b>Desktop</b> and <b>Phone</b> buttons (it expires after 15 minutes). <b>Publish</b> makes it live. If you changed something, a <b>Discard draft</b> button also appears.</li>
+  <li><span class="n">5</span> <b>Schedule.</b> Pick a date and time (<b>Lahore time</b>) and press <b>Schedule</b>. <i>Important:</i> the page goes live the first time someone visits the website after that time, so it can be a little later than the exact minute. <b>Cancel schedule</b> removes it.</li>
+</ol>
+<div class="box ok"><b>You will not lose work.</b> While you type, the editor <b>autosaves a draft about every 20 seconds</b> (the words “Draft autosaved” appear next to the buttons). If you try to leave with unsaved changes, the browser warns you. Below the buttons, <b>Earlier versions</b> keeps a copy each time you publish; <b>Restore</b> puts an old version back as a <i>draft</i> (you still press Publish).</div>
+<div class="box warn"><b>Publish is blocked</b> if the H1, SEO title or meta description is empty, or if the canonical address or share image is not a full <code>https://</code> address. The page then says “Not published” and lists what to fix. Your typing is kept as a draft.</div>
+
+<h3>SEO tab</h3>
+<figure><img src="img/editor-seo.png" alt="Editor, SEO tab"><figcaption>Figure 5. The SEO tab. The description shown here is exactly 158 characters and stops mid-sentence: a typical problem the Suggestions screen finds.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Google result preview.</b> Shows roughly how the page will look in Google: address, blue title, grey description. It updates as you type. Text that is too long is cut with “…”.</li>
+  <li><span class="n">2</span> <b>SEO title.</b> The title shown in the browser tab and as the blue link in Google. The counter (<code>53 / 60</code>) shows characters; stay at or under <b>60</b>. Put the main phrase first and the brand last.</li>
+  <li><span class="n">3</span> <b>Meta description.</b> The grey text under the title in Google. Aim for <b>110 to 160</b> characters, written as a complete sentence that makes people want to click. It does not directly raise rankings; it raises clicks.</li>
+  <li><span class="n">4</span> <b>Focus keyword.</b> The one phrase this page should rank for. It is only a note for you: it does not appear on the website. Suggestions uses it to check that the phrase is in the title, H1, address and first paragraph, and that no two pages share the same phrase. Leave empty if you do not want those checks.</li>
+  <li><span class="n">5</span> <b>Canonical address.</b> Tells Google which address is the “main” one for this page. <b>Leave it empty</b> unless you know why you need it: empty means the page’s own address, which is correct. If you fill it, it must be a full <code>https://</code> address.</li>
+  <li><span class="n">6</span> <b>Hide from search engines (noindex).</b> Tick to ask Google not to list the page. The page still works for visitors. Use it for pages that are not ready, and never on pages you want customers to find.  The <b>Do not follow links (nofollow)</b> box below it asks Google not to follow links on the page; normally leave it unticked.</li>
+  <li><span class="n">7</span> <b>Include in the sitemap.</b> The sitemap (<code>/sitemap.xml</code>) is the list of pages offered to Google. Ticked pages are included. A page that is <b>noindex</b> or not published is never included, even if ticked.</li>
+</ol>
+
+<h3>URL &amp; Parent tab</h3>
+<figure><img src="img/editor-url.png" alt="Editor, URL and Parent tab"><figcaption>Figure 6. Changing a page address.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Current address</b> (read-only).</li>
+  <li><span class="n">2</span> <b>New address.</b> The part after the domain, including the parent folders (for example <code>services/windows-and-doors/new-name/</code>). Use lowercase letters, numbers and hyphens.</li>
+  <li><span class="n">3</span> <b>Change address.</b> Takes effect <b>immediately</b> (it does not wait for Publish). The old address automatically redirects (301) to the new one, and pages beneath it move too.</li>
+</ol>
+<div class="box warn"><b>Be careful.</b> Changing addresses of pages that already rank can affect rankings for a while, even with the redirect. Only change an address when there is a strong reason. Some addresses (home page and fixed pages) cannot be changed.</div>
+
+<h3>Social tab</h3>
+<figure><img src="img/editor-social.png" alt="Editor, Social tab"><figcaption>Figure 7. How the page looks when shared.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Share title.</b> The title shown when the link is shared on Facebook, WhatsApp or X. Empty means the SEO title is used.</li>
+  <li><span class="n">2</span> <b>Share description.</b> Empty means the meta description is used.</li>
+  <li><span class="n">3</span> <b>Share image.</b> A <b>full https:// address</b> of a picture. Empty means the website’s default picture (you can choose one in SEO tools). Use a landscape picture.</li>
+</ol>
+
+<h3>Advanced tab</h3>
+<figure><img src="img/editor-advanced.png" alt="Editor, Advanced tab"><figcaption>Figure 8. The Advanced tab.</figcaption></figure>
+<div class="box warn"><span class="n">1</span> <b>Not available yet.</b> The Advanced tab is reserved for custom structured data (JSON-LD) and extra head code. It does nothing at the moment. The website already adds structured data automatically (section 17).</div>
+
+<h3>Deleting and copying pages</h3>
+<p>Only pages <b>created in the dashboard</b> (new pages, blog posts you wrote, area pages) can be duplicated, unpublished or moved to the trash. The original 30 pages cannot be deleted. When you move a page to the trash you <b>must choose what happens next</b>: <b>Redirect to</b> another page, or <b>Show “Gone” (410)</b>. This protects visitors and rankings. A trashed page can be restored from the Pages list (filter: Trash).</p>
+
+<h2 class="pb">6. Services</h2>
+<figure><img src="img/services.png" alt="Services"><figcaption>Figure 9. Services, grouped into the three service groups.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Add a service.</b> Choose the <b>Service group</b>, type the <b>Service name</b> (the address is made from it), and choose <b>Use the photos of</b> another service. Press <b>Create draft</b>. The new page starts as a draft that is not live and borrows that service’s photos for now. When you publish it, it appears automatically in the menus, the service grids and the sitemap.</li>
+  <li><span class="n">2</span> <b>The list.</b> Each group page and service page with its address and status. Click a title to open the normal page editor (section 5).</li>
+</ol>
+
+<h2>7. Blog</h2>
+<figure><img src="img/blog.png" alt="Blog"><figcaption>Figure 10. The blog list.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Write a new post.</b> Enter a <b>Title</b> (at least 5 letters) and, if you wish, the <b>Address ending</b> (the post will be at <code>/blog/your-ending/</code>). Press <b>Create draft</b>.</li>
+  <li><span class="n">2</span> <b>Posts / Trash.</b> Switch between live posts and trashed posts.</li>
+  <li><span class="n">3</span> <b>The list.</b> Title, date, address and status. Click a title to edit.</li>
+</ol>
+<figure><img src="img/post.png" alt="Blog post editor"><figcaption>Figure 11. Editing a post (Content tab).</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Post details.</b> <b>Summary</b> (shown on blog cards and as the post’s summary), <b>Date</b>, <b>Categories</b> (comma separated, up to 5), <b>Featured image</b> (choose from the pictures in Media), and <b>Services mentioned</b> (ticked services appear as “related services” on the post).</li>
+  <li><span class="n">2</span> <b>The text editor.</b> Buttons: <b>Style</b> (Paragraph, Heading 2 to 6, Quote), <b>B</b> bold, <i>I</i> italic, <b>Bullets</b>, <b>Numbers</b>, <b>Table</b>, <b>Link to a page</b> (an internal link picker), <b>Web link</b>, <b>Remove link</b>, <b>Insert image</b>.</li>
+</ol>
+<div class="box ok"><b>Tips.</b> <b>Heading 2</b> automatically builds the “In this article” list, so use it for the main parts of the post. Use Heading 3 for sub-parts. Every inserted image needs <b>alt text</b>. The SEO and Social tabs work exactly as in section 5. A post is <b>published or scheduled like any page</b>. New posts need text, a summary, a date and a featured image before they can be published.</div>
+
+<h2 class="pb">8. Area pages</h2>
+<figure><img src="img/areas.png" alt="Area pages"><figcaption>Figure 12. Area pages. Gulberg and DHA Phase 5 are examples only.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Add an area.</b> Type the area name and, if you wish, an address ending. The page will be at <code>/areas/your-ending/</code>. Press <b>Create draft</b>.</li>
+  <li><span class="n">2</span> <b>Areas page.</b> The list page <code>/areas/</code> that links to all published areas. Create it once (as a draft) and publish it when you have at least one area ready.</li>
+  <li><span class="n">3</span> <b>The table.</b> Each area’s address, status, whether Google may list it, and the <b>Copy check</b>.</li>
+</ol>
+<div class="box warn"><b>Safety built in.</b> Every new area page starts as a <b>draft</b> and is <b>hidden from Google (noindex)</b>. Nothing is published automatically. To allow Google later, publish it and untick <i>Hide from search engines</i> on the SEO tab.</div>
+<figure><img src="img/area.png" alt="Area page editor"><figcaption>Figure 13. Editing an area page.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>This area.</b> Tick the <b>services offered here</b> and the <b>projects done in this area</b>; add up to six <b>local questions and answers</b> (a question needs both parts to count); tick <b>nearby areas</b> (only published areas are shown to visitors). The page also shows the quote form.</li>
+  <li><span class="n">2</span> <b>Copy warning.</b> If more than about 40% of the text matches another area page, a red warning appears here and in the table (Copy check). Google can penalise location pages that are copies with only the place name changed. <b>Write real, different content for each area.</b></li>
+</ol>
+
+<h2 class="pb">9. Media: pictures and alt text</h2>
+<figure><img src="img/media.png" alt="Media"><figcaption>Figure 14. Media.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Add a picture.</b> Choose a JPG, PNG or WebP file up to 8 MB, write the <b>alt text</b> (required, at least 5 letters) and optionally a file name. The dashboard turns it into a small, fast WebP file and gives it a safe name starting with <code>up-</code>.</li>
+  <li><span class="n">2</span> <b>Logo and icons.</b> Replace the <b>logo</b>, the <b>favicon</b> (the small tab icon) or the <b>phone home-screen icon</b>. They must be <b>PNG</b> files with the same shape as the current one (the logo about 2 : 1; icons square).</li>
+  <li><span class="n">3</span> <b>Search</b> by file name or alt text.</li>
+  <li><span class="n">4</span> <b>Missing alt text (number).</b> Shows only pictures without alt text. Aim for zero.</li>
+  <li><span class="n">5</span> <b>Alt text box.</b> Edit and press <b>Save alt text</b>. It replaces the old alt text everywhere that picture is used. Under it, <b>Used on</b> lists where the picture appears.</li>
+  <li><span class="n">6</span> <b>Replace this picture.</b> Upload a new file to take the old one’s place on the website (same name, same position). The old file is backed up first. Use the same shape; a warning appears if it differs.</li>
+</ol>
+<div class="box ok"><b>Writing good alt text.</b> Describe what the picture shows in one short, natural sentence, for example “White uPVC sliding window in a living room”. Do not start with “image of”, and do not stuff keywords. Pictures that are only decoration still need a simple description here.</div>
+<p class="small">Replacing a built-in picture changes the live copy only. If the developer later uploads the whole site again from the original files, a replaced built-in picture could be overwritten, so tell the developer when you replace pictures.</p>
+
+<h2 class="pb">10. Settings, FAQs, Menus, Blocks, Projects, Testimonials</h2>
+<p>These screens all work the same way: each section is a collapsed box (click its title to open it); press <b>Save to website</b> to publish the change at once; <b>Undo last save</b> goes back one step; <b>Reset to original</b> returns to the original content. Row-based lists have <b>↑ ↓ arrows</b> to reorder, and a row with its main text cleared is removed.</p>
+
+<h3>Settings (company details)</h3>
+<figure><img src="img/settings.png" alt="Settings"><figcaption>Figure 15. Settings.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Company details.</b> Name, footer line, address, opening hours, phone (shown text and the tel: link), WhatsApp link, email, Facebook, Instagram, Google Maps link and map address. These appear in the header, footer, contact page and structured data, so <b>they are always identical everywhere</b>. Keep name, address and phone <b>exactly</b> the same as on Google Business Profile.</li>
+  <li><span class="n">2</span> <b>Google Analytics 4 ID</b> (looks like <code>G-XXXXXXX</code>).</li>
+  <li><span class="n">3</span> <b>Google Tag Manager ID</b> (looks like <code>GTM-XXXXXX</code>). Nothing is added to the website until an ID is saved. Use one or the other unless told otherwise.</li>
+  <li><span class="n">4</span> <b>Save to website.</b> The screen rejects wrong formats (for example a phone link that does not start with <code>tel:</code>).</li>
+</ol>
+
+<h3>FAQs</h3>
+<figure><img src="img/faqs.png" alt="FAQs"><figcaption>Figure 16. FAQs.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Questions placed on other pages.</b> Write a question and answer once and show it on any page. The website also adds the matching FAQ structured data.</li>
+  <li><span class="n">2</span> <b>Pages to show it on.</b> Page addresses separated by commas, for example <code>about-us/, contact-us/</code>. A question will not appear on a page that already has its own FAQ section (such as the home page, the FAQs page and service pages). The two lists above it edit the questions on the home and FAQs pages.</li>
+</ol>
+
+<h3>Testimonials</h3>
+<figure><img src="img/testimonials.png" alt="Testimonials"><figcaption>Figure 17. Testimonials.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Real client, permission received.</b> A testimonial can only be shown if this is ticked. <b>Today the three testimonials on the website were copied from the old site and are not confirmed.</b> After the first save, only ticked ones are shown. Never add or tick a review that is not real.</li>
+</ol>
+
+<h3>Menus</h3>
+<figure><img src="img/menus.png" alt="Menus"><figcaption>Figure 18. Menus.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Header menu</b> and <b>Footer “Quick Links”.</b> Each row has a label and an address (for example <code>about-us/</code> or a full <code>https://</code> link).</li>
+  <li><span class="n">2</span> <b>Opens the services menu.</b> Tick it only on the “Services” row. The services dropdown and the footer services column are filled automatically from the Services screen, so adding a service adds it there too.</li>
+</ol>
+
+<h3>Blocks and Projects</h3>
+<ul>
+  <li><b>Blocks:</b> “Why choose us” cards, process steps, the <b>counters</b> (use real figures only), the home “About” points, the moving service names, and the partner brand lists (uPVC profile brands and hardware brands).</li>
+  <li><b>Projects:</b> the Projects page list, the Home page project list and the installation gallery (pictures chosen from Media).</li>
+</ul>
+
+<h2 class="pb">11. Redirects &amp; 404s</h2>
+<figure><img src="img/redirects.png" alt="Redirects and 404s"><figcaption>Figure 19. Redirects &amp; 404s (the redirects and missing addresses shown are examples).</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Add a redirect.</b> Type the <b>Old address</b> (for example <code>old-page/</code>; a full address is also accepted), choose the <b>Type</b>, then choose a page under <b>Send visitors to</b> or type another website’s full <code>https://</code> address. Press <b>Save redirect</b>.
+    <table>
+      <tr><th>Type</th><th>Meaning</th><th>Use it when</th></tr>
+      <tr><td><b>301</b></td><td>Moved for good. Search engines pass most of the old page’s value to the new page.</td><td>Almost always.</td></tr>
+      <tr><td><b>302</b></td><td>Moved for a short time.</td><td>A temporary offer or a short break.</td></tr>
+      <tr><td><b>410</b></td><td>Gone. Nothing replaces it. The target is ignored.</td><td>A page that is deleted for good.</td></tr>
+    </table></li>
+  <li><span class="n">2</span> <b>Import or export (CSV).</b> Upload a CSV file with the columns <code>from,to,code</code> (code is optional; 301, 302 or 410) to add many redirects. Lines with problems are skipped and listed. <b>Download current redirects</b> gives you a copy.</li>
+  <li><span class="n">3</span> <b>Redirects list.</b> Every redirect on the website, with where it goes and its type. “Made by: You” covers redirects you added <b>and</b> the ones made automatically when you changed a page address; each has a <b>Remove</b> button (do not remove an address-change redirect unless you are sure: the old address would then show “not found”). “A deleted page” means the page was moved to the trash; restore the page to remove that redirect.</li>
+  <li><span class="n">4</span> <b>Missing addresses (404 list).</b> Addresses visitors or search engines asked for that do not exist, with how many times, the last time, and where they came from. For each: choose a page and press <b>Redirect</b> (301); press <b>Gone</b> (410); or press <b>Ignore</b> to remove it from the list (for example bots probing <code>wp-login.php</code>). Once an address is redirected it leaves the list. <b>Clear the list</b> empties it.</li>
+</ol>
+<div class="box ok"><b>Built-in protection.</b> A redirect <b>cannot start at a live page</b>, and <b>cannot point at another redirect</b>, so redirect chains and loops are impossible. If a page you redirect to is later moved or deleted, its redirects are updated automatically.</div>
+
+<h2 class="pb">12. SEO tools</h2>
+<figure><img src="img/seo.png" alt="SEO tools"><figcaption>Figure 20. SEO tools (all boxes are saved together with “Save to website”).</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Ask search engines not to list the website.</b> Switch this <b>on</b> only while the site is being built. It makes <code>robots.txt</code> say “do not crawl” and adds <code>noindex</code> to every page. <b>It turns Google off for the whole website.</b> Suggestions raises a High warning while it is on. Leave it off for a live business site.</li>
+  <li><span class="n">2</span> <b>Ending added to page titles.</b> For example <code>| AM99 Windows &amp; Doors</code>. It is added to titles that do not already contain it. <b>Leave it empty</b> (the default): then every title stays exactly as you wrote it. Most current titles already end with the brand, so this is rarely needed.</li>
+  <li><span class="n">3</span> <b>Description for pages that have none.</b> Used only when a page has no meta description. Better to write a real one on each page.</li>
+  <li><span class="n">4</span> <b>Google Search Console code.</b> Paste <b>only the code</b> (the long text after <code>content=</code> in the tag Google gives you), not the whole tag. The website then proves ownership to Google. A <b>Bing Webmaster code</b> box is just below.</li>
+  <li><span class="n">5</span> <b>Extra robots.txt lines.</b> Advanced: extra <code>User-agent</code>, <code>Allow</code>, <code>Disallow</code>, <code>Crawl-delay</code> or <code>Sitemap</code> lines. The dashboard (<code>/admin</code>) and <code>/api</code> are <b>always blocked</b>, and a line that tries to open them is refused. Leave empty unless you are sure.</li>
+</ol>
+<p><b>Also on this screen:</b> <i>Picture shown when a page is shared</i> (choose the default share picture, used when a page has no share image of its own).</p>
+<h3>What <code>robots.txt</code> and the sitemap do</h3>
+<ul>
+  <li><code>/robots.txt</code> is made automatically. By default it allows search engines everywhere except <code>/api/</code> and <code>/admin</code> and points to the sitemap.</li>
+  <li><code>/sitemap.xml</code> lists the home page, the main pages, every service, every blog post and pages made in the dashboard. It skips pages that are <b>noindex</b> or have <b>Include in the sitemap</b> unticked, and drafts. It updates automatically when you publish or change an address.</li>
+  <li>After the real website goes live, submit <code>/sitemap.xml</code> in Google Search Console.</li>
+</ul>
+<div class="box stop"><b>Important: the temporary address.</b> The test address (<code>…hostingersite.com</code>) currently tells Google <code>Disallow: /</code>. That comes from the hosting company’s temporary-address setting, not from the dashboard. Check <code>robots.txt</code> again on the <b>real domain</b> before launch.</div>
+
+<h2 class="pb">13. Link report</h2>
+<figure><img src="img/links.png" alt="Link report"><figcaption>Figure 21. Link report.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Check all links now.</b> Visits every live page like a visitor and checks each link to another page on this website. It takes about a minute. Links to <b>other websites are not checked</b>.</li>
+  <li><span class="n">2</span> <b>Broken links.</b> Links to pages that do not exist (404) or fail. For each: the link, the answer, and the pages it is on. Fix by editing that page or adding a redirect.</li>
+  <li><span class="n">3</span> <b>Pages no other page links to.</b> Called <i>orphan pages</i>. Google finds pages by following links, so add links to these pages from related pages. The report also lists <b>links to a redirected address</b> (they work but add a step; change them to the final address).</li>
+</ol>
+<p class="small">The report shows the time of the last check. It does not run by itself; press the button. It also stores each page’s word count and first paragraph, which Suggestions uses for its text checks.</p>
+
+<h2 class="pb">14. Suggestions</h2>
+<figure><img src="img/suggestions.png" alt="Suggestions"><figcaption>Figure 22. Suggestions.</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Filters.</b> All, High, Medium, Low, and Dismissed, each with a count.</li>
+  <li><span class="n">2</span> <b>Priority and page.</b> What it concerns (a page, a picture, or the whole website).</li>
+  <li><span class="n">3</span> <b>Fix.</b> Opens the right place: the page editor, Media, Settings, SEO tools, Blog, Pages or the Link report.</li>
+  <li><span class="n">4</span> <b>Dismiss.</b> Hides a suggestion you have decided to ignore. Open <b>Dismissed</b> and press <b>Show again</b> to bring it back.</li>
+</ol>
+<div class="box">Suggestions <b>only advise</b>. They never change anything by themselves, and they are re-checked every time you open the screen.</div>
+<h3>What is checked</h3>
+<table>
+  <tr><th>Priority</th><th>Check</th></tr>
+  <tr><td><span class="tag high">High</span></td><td>Page with a missing or duplicate SEO title, meta description or H1.</td></tr>
+  <tr><td><span class="tag high">High</span></td><td>Broken link; link to a redirect that redirects again; link to a redirected address; page no other page links to (needs the Link report).</td></tr>
+  <tr><td><span class="tag high">High</span></td><td>Whole website: no Google Search Console code; no Analytics or Tag Manager ID; no privacy policy page; “do not list the website” switched on.</td></tr>
+  <tr><td><span class="tag med">Medium</span></td><td>SEO title over 60 characters; meta description over 160 or under 110 characters; a description of 150+ characters that does not end like a sentence (it may be cut off).</td></tr>
+  <tr><td><span class="tag med">Medium</span></td><td>Focus keyword missing from the SEO title, H1, address or first paragraph; two pages with the same focus keyword.</td></tr>
+  <tr><td><span class="tag med">Medium</span></td><td>Page under 600 words (pages hidden from Google are skipped); area page about 40% or more like another area page.</td></tr>
+  <tr><td><span class="tag med">Medium</span></td><td>Picture with no alt text; picture larger than 400 KB.</td></tr>
+  <tr><td><span class="tag low">Low</span></td><td>Page not updated for over 6 months; no blog post in the last 30 days; the Link report has never been run.</td></tr>
+</table>
+<p class="small">Some checks need the Link report to have been run (word count, first paragraph, orphan pages, broken links). If it has not been run, a Low suggestion tells you so. Not every suggestion needs action: for example a short Contact page may be fine; dismiss it.</p>
+<h3>Local SEO checklist</h3>
+<p>At the bottom of the screen is a checklist of things done <b>outside the website</b>. Tick each one when you finish it and press <b>Save checklist</b>: claim and verify the Google Business Profile; use the exact same name, address and phone everywhere; choose the right categories; add real photos; ask happy clients for Google reviews (never buy or invent them); list the business in the main Lahore and Pakistan directories; add the website to Google Search Console and submit <code>/sitemap.xml</code>.</p>
+
+<h2 class="pb">15. Enquiries</h2>
+<figure><img src="img/enquiries.png" alt="Enquiries"><figcaption>Figure 23. Enquiries (the three people shown are examples).</figcaption></figure>
+<ol>
+  <li><span class="n">1</span> <b>Search</b> by name, phone, email or message.</li>
+  <li><span class="n">2</span> <b>Status filter</b> with counts: New, Contacted, Closed. Press <b>Show</b>.</li>
+  <li><span class="n">3</span> <b>Download all as CSV.</b> A spreadsheet of every enquiry (opens in Excel; text that could run as a formula is made safe).</li>
+  <li><span class="n">4</span> <b>Status.</b> Change an enquiry to New, Contacted or Closed and press <b>Save status</b>. The phone number is a link (tap to call on a phone). “From” tells you which page the form was sent from.</li>
+</ol>
+<p class="small">Enquiries come from the quote forms on the website and are stored in the database. If the database is ever unreachable, the form keeps them in a backup file and this screen warns you. <b>Email notifications are only sent when an email address has been set up by the developer; at the moment none is set.</b></p>
+
+<h2>16. Activity</h2>
+<figure><img src="img/activity.png" alt="Activity"><figcaption>Figure 24. Activity.</figcaption></figure>
+<ol><li><span class="n">1</span> <b>The log.</b> Date and time, what happened (signed in, page published, redirect added, address changed, and so on), and the IP address where relevant. It shows the latest 100 actions. Use it to find out when something changed.</li></ol>
+
+<h2 class="pb">17. What the website does by itself</h2>
+<p>You do not need to set these up; knowing they exist avoids duplicate work.</p>
+<table>
+  <tr><th>Feature</th><th>How it works</th></tr>
+  <tr><td>Title, description, canonical, robots tag</td><td>Written in the page’s HTML from the fields you edit. Each page has one H1 and one canonical address.</td></tr>
+  <tr><td>Share tags (Open Graph, Twitter)</td><td>Built from the Social tab. The share image is output as a full address.</td></tr>
+  <tr><td>Structured data (schema)</td><td>The business (HomeAndConstructionBusiness) with name, address, phone and opening hours from Settings; FAQ data wherever an FAQ section shows; BlogPosting on blog posts.</td></tr>
+  <tr><td>Redirects</td><td>An address change makes a 301 automatically; a trailing-slash version of an address redirects to the slash version.</td></tr>
+  <tr><td>Deleted pages</td><td>Show a proper “gone” (410) or redirect, never a hidden error.</td></tr>
+  <tr><td>Sitemap and robots.txt</td><td>Rebuilt automatically (section 12).</td></tr>
+  <tr><td>Pictures</td><td>Uploaded pictures become small WebP files; larger pictures get a smaller copy for phones; pictures load lazily.</td></tr>
+  <tr><td>Analytics</td><td>Only added after you save a GA4 or Tag Manager ID, and never in previews.</td></tr>
+  <tr><td>Speed</td><td>Public pages do not use the database, send no cookie and are cached for up to 5 minutes.</td></tr>
+  <tr><td>Security</td><td>One locked account, forms protected against forgery, pictures re-encoded on upload, rich text cleaned on the server.</td></tr>
+</table>
+
+<h2>18. What is not available yet</h2>
+<p>To avoid surprises, these are <b>not</b> in this version:</p>
+<ul>
+  <li><b>Advanced tab:</b> custom JSON-LD and extra head code (it is empty).</li>
+  <li><b>Structured data:</b> BreadcrumbList and Service schema are not added to pages yet (the visible breadcrumbs on pages do exist).</li>
+  <li><b>Sitemap:</b> there are no image entries in the sitemap.</li>
+  <li><b>Link report:</b> links to other websites are not checked.</li>
+  <li><b>Suggestions:</b> the “link opportunity” check (a page mentions another page’s keyword without linking) and a per-page share-image check are not built. There is no single numeric “SEO score”.</li>
+  <li><b>Projects</b> have no “area” field; area pages pick projects by title.</li>
+  <li><b>Privacy policy:</b> Suggestions flags that there is none, but the page itself has to be written (use Pages &gt; Create a page).</li>
+  <li><b>Self-hosted fonts and scripts:</b> the site still loads fonts and animation scripts from other servers, which costs some page speed.</li>
+</ul>
+
+<h2 class="pb">19. Checklists</h2>
+<h3>Publishing a new page or post</h3>
+<ol>
+  <li>Create the page (Pages &gt; Create a page, Blog &gt; Write a new post, or Services &gt; Add a service).</li>
+  <li>Write the <b>H1</b> and the content. Use real information only.</li>
+  <li>SEO tab: <b>SEO title</b> (up to 60), <b>meta description</b> (110 to 160), <b>focus keyword</b>.</li>
+  <li>Check the <b>address</b> (URL &amp; Parent). Short, lowercase, hyphens.</li>
+  <li>Add pictures in Media with <b>alt text</b>.</li>
+  <li>Link to the new page from at least one related page, so it is not an orphan.</li>
+  <li><b>Preview</b> on Desktop and Phone, then <b>Publish</b> (or Schedule).</li>
+  <li>Wait a few minutes, open the live page, and run the <b>Link report</b>.</li>
+</ol>
+<h3>Changing the address of an existing page</h3>
+<ol>
+  <li>Ask whether the change is really needed.</li>
+  <li>URL &amp; Parent tab: type the new address and press <b>Change address</b>.</li>
+  <li>Open Redirects &amp; 404s and confirm the old address goes to the new one.</li>
+  <li>Update menus and links that point to the old address (the Link report lists them).</li>
+</ol>
+<h3>Monthly routine</h3>
+<ol>
+  <li>Suggestions: clear all High and Medium items you agree with.</li>
+  <li>Media: Missing alt text should be 0.</li>
+  <li>Redirects &amp; 404s: redirect or ignore each new missing address.</li>
+  <li>Run the Link report; fix broken links and orphan pages.</li>
+  <li>Publish at least one blog post or update an important page.</li>
+  <li>Check Google Search Console (outside the dashboard) for errors and search terms.</li>
+</ol>
+<h3>Before the real launch</h3>
+<ol>
+  <li><b>Ask search engines not to list the website</b> is <b>off</b> (SEO tools).</li>
+  <li><code>robots.txt</code> on the real domain allows Google.</li>
+  <li>Search Console code, Analytics ID, and phone/address in Settings are filled in.</li>
+  <li>Testimonials and counters contain only <b>real, approved</b> items.</li>
+  <li>A privacy policy page is published.</li>
+  <li>Submit <code>/sitemap.xml</code> in Google Search Console.</li>
+</ol>
+
+<h2 class="pb">20. Glossary</h2>
+<table>
+  <tr><th style="width:26%">Term</th><th>Plain meaning</th></tr>
+  <tr><td>H1</td><td>The main heading of a page. One per page.</td></tr>
+  <tr><td>SEO title</td><td>The title in the browser tab and the blue link in Google results.</td></tr>
+  <tr><td>Meta description</td><td>The short grey text under the title in Google results.</td></tr>
+  <tr><td>Focus keyword</td><td>The main phrase a page should rank for.</td></tr>
+  <tr><td>Canonical address</td><td>The “official” address of a page, so Google does not treat copies as separate pages.</td></tr>
+  <tr><td>noindex</td><td>A request that Google does not list the page.</td></tr>
+  <tr><td>nofollow</td><td>A request that Google does not follow the links on the page.</td></tr>
+  <tr><td>Sitemap</td><td>A list of the pages you want Google to know about (<code>/sitemap.xml</code>).</td></tr>
+  <tr><td>robots.txt</td><td>A small file telling search engines which parts of the site not to visit.</td></tr>
+  <tr><td>301 / 302 / 410</td><td>Moved for good / moved for a short time / gone for good.</td></tr>
+  <tr><td>404</td><td>“Page not found.” An address that does not exist.</td></tr>
+  <tr><td>Redirect chain</td><td>A redirect that leads to another redirect. Slow and weakens the link. The dashboard prevents them.</td></tr>
+  <tr><td>Orphan page</td><td>A page that no other page links to.</td></tr>
+  <tr><td>Alt text</td><td>A short description of a picture for people who cannot see it and for search engines.</td></tr>
+  <tr><td>Structured data (JSON-LD, schema)</td><td>Hidden labels in the page that tell Google what it is (a business, an FAQ, an article).</td></tr>
+  <tr><td>Open Graph</td><td>The tags that control how a link looks when shared on Facebook, WhatsApp or X.</td></tr>
+  <tr><td>Draft / Publish</td><td>A draft is private work. Publish makes it public.</td></tr>
+  <tr><td>Search Console</td><td>Google’s free tool that shows how Google sees your site. Set up outside the dashboard.</td></tr>
+</table>
+<p class="small" style="margin-top:14pt">End of guide. For anything this guide does not cover, ask the developer. Never share the dashboard password.</p>
+</body>
+</html>

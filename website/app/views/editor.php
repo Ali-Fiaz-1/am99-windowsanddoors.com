@@ -24,7 +24,7 @@ $check = function (string $name, string $label) use ($data) {
       <fieldset data-tab="Content">
         <?php $field('h1', 'H1 (main heading)') ?>
         <?php if ($isCustom): require __DIR__ . '/custom-fields.php'; elseif ($isPost): require __DIR__ . '/rich-editor.php'; elseif ($kind !== null): require __DIR__ . '/text-sections.php'; elseif ($body !== null): require __DIR__ . '/service-sections.php'; else: ?>
-          <p class="note">Section editing for this kind of page is not built yet.</p>
+          <p class="note">The sections of this kind of page cannot be edited here yet.</p>
         <?php endif; ?>
       </fieldset>
 
@@ -52,7 +52,7 @@ $check = function (string $name, string $label) use ($data) {
       </fieldset>
 
       <fieldset data-tab="Advanced">
-        <p class="note">Custom JSON-LD and head code come in a later part.</p>
+        <p class="note">Custom structured data (JSON-LD) and extra head code are not available yet.</p>
       </fieldset>
 
       <?php $own = page_is_own($record); ?>
